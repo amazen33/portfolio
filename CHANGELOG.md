@@ -17,6 +17,7 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 ### Changed
 
 - Rename the Writing tab to PSAF and link it directly to the framework.
+- Move CV to the first position in the portfolio navigation.
 
 ## [1.0.1] - 2026-11-27
 

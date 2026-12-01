@@ -15,9 +15,9 @@ export const profile = {
 } as const;
 
 export const nav = [
+  { href: '/cv', label: 'CV' },
   { href: '/work', label: 'Work' },
   { href: 'https://chaos.amazen33.dev/', label: 'Lab' },
-  { href: '/cv', label: 'CV' },
   { href: '/writing/psaf', label: 'PSAF' },
   { href: '/how-i-work', label: 'How I work' },
   { href: '/about', label: 'About' },
