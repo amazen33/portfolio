@@ -7,6 +7,8 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - CV: ChaosAI Architecture project and its live lab link.
