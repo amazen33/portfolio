@@ -22,6 +22,13 @@
     { "name": "Multi-domain platform engineering", "detail": "Banking, government, telecom, education, IoT, BPM and enterprise content systems" },
     { "name": "Resilience and quality engineering", "detail": "HA/DR, SLOs, observability, performance engineering, fault handling, automated testing" }
   ],
+  "projects": [
+    {
+      "name": "ChaosAI Architecture",
+      "description": "Interactive enterprise AI architecture lab for modeling failure propagation, inference outages, and fail-closed tool authorization.",
+      "url": "https://chaos.amazen33.dev/"
+    }
+  ],
   "work": [
     {
       "name": "Synechron",
