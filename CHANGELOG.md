@@ -12,6 +12,11 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 ### Added
 
 - CV: ChaosAI Architecture project and its live lab link.
+- Add a Lab tab to the portfolio navigation for ChaosAI Architecture.
+
+### Changed
+
+- Rename the Writing tab to PSAF and link it directly to the framework.
 
 ## [1.0.1] - 2026-11-27
 
