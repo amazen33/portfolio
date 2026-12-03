@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Expand the PSAF proposal to v0.3 with agentic AI and financial decision controls, a post-quantum migration profile, and a ChaosAI lifecycle and evidence assessment.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
