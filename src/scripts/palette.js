@@ -11,7 +11,7 @@
     });
   }
   apply(palette);
-  document.addEventListener('DOMContentLoaded', function () {
+  function initialize() {
     apply(palette);
     document.addEventListener('click', function (event) {
       var button = event.target instanceof Element && event.target.closest('[data-palette]');
@@ -21,5 +21,10 @@
       apply(palette);
       document.dispatchEvent(new Event('portfolio-palette-change'));
     });
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
 })();

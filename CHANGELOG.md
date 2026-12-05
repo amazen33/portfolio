@@ -7,9 +7,12 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-05
+
 ### Changed
 
-- Set the next release base to 2.0.1 after publishing 2.0.0.
+- Use a fingerprinted palette script so returning visitors cannot load the obsolete theme controls from cache; initialize controls even when the script loads after DOM readiness.
+- Add an explicit Back to home link on every portfolio subpage.
 
 ## [2.0.0] - 2026-12-05
 
