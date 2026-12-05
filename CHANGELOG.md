@@ -7,9 +7,13 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-05
+
 ### Changed
 
-- Set the next release base to 2.0.2 after the 2.0.1 palette and navigation hotfix.
+- Treat /index.html as the home page so it never displays a Back to home button.
+- Remove the Bachelor of Commerce degree and its foundation group from the credential evidence vault. Remove the accounting origin card and start the three-chapter story with SCJP certification.
+- Reduce body and heading sizes, cap the homepage portrait at 260px (240px on mobile), and use a smaller CV portrait.
 
 ## [2.0.1] - 2026-12-05
 
