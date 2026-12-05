@@ -7,6 +7,8 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-05
+
 ### Changed
 
 - Upgrade the portfolio to four coordinated navy palettes, an editorial portrait hero, a sanitized credential vault, six architecture explorers, and a synchronized GitHub profile export. Align the public content with the updated CV and four regional markets.
