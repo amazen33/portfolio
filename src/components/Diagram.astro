@@ -8,7 +8,7 @@ interface Props {
 const { code, caption, source } = Astro.props;
 ---
 <figure class="diagram">
-  <div class="diagram-canvas" tabindex="0" aria-label={`${caption} (scrolls sideways on small screens)`}>
+  <div class="diagram-canvas" tabindex="0" role="region" aria-label={`${caption} (scrolls sideways on small screens)`}>
     <pre class="mermaid">{code}</pre>
   </div>
   <figcaption>
@@ -18,19 +18,35 @@ const { code, caption, source } = Astro.props;
 </figure>
 
 <script>
-  const nodes = document.querySelectorAll<HTMLElement>('pre.mermaid');
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid'));
+  const originals = nodes.map(node => node.textContent ?? '');
   if (nodes.length) {
-    const chosen = document.documentElement.dataset.theme;
-    const dark = chosen ? chosen === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     import('mermaid').then(({ default: mermaid }) => {
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: dark ? 'dark' : 'neutral',
-        fontFamily: '"Manrope Variable", "Segoe UI", system-ui, sans-serif',
-        flowchart: { curve: 'basis', useMaxWidth: true, nodeSpacing: 36, rankSpacing: 46, wrappingWidth: 280 }
-      });
-      mermaid.run({ nodes: Array.from(nodes) });
+      let queue = Promise.resolve();
+      const draw = () => {
+        queue = queue.then(async () => {
+          const colors = getComputedStyle(document.documentElement);
+          const token = (name: string) => colors.getPropertyValue(name).trim();
+          mermaid.initialize({
+            startOnLoad: false, securityLevel: 'strict', theme: 'base',
+            fontFamily: 'Plus Jakarta Sans Variable, sans-serif',
+            themeVariables: {
+              primaryColor: token('--surface'), primaryTextColor: token('--ink'),
+              primaryBorderColor: token('--accent-diagram'), lineColor: token('--accent-diagram'),
+              secondaryColor: token('--surface-inset'), tertiaryColor: token('--surface'),
+              edgeLabelBackground: token('--paper'), nodeTextColor: token('--ink'),
+              clusterBkg: token('--surface-inset'), clusterBorder: token('--accent-border'),
+            },
+            flowchart: { useMaxWidth: true, wrappingWidth: 240 },
+          });
+          nodes.forEach((node, index) => { node.removeAttribute('data-processed'); node.textContent = originals[index]; });
+          await mermaid.run({ nodes });
+        }).catch(() => {
+          nodes.forEach((node, index) => { node.textContent = originals[index]; });
+        });
+      };
+      draw();
+      document.addEventListener('portfolio-palette-change', draw);
     });
   }
 </script>

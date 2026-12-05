@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import resume from '../data/resume.json';
+import resume, { formatCareerDate } from '../data/resume';
 import { profile } from '../data/profile';
 
 const period = (job: { startDate?: string; endDate?: string }) => {
-  const fmt = (d?: string) => {
-    if (!d) return 'present';
-    const [y, m] = d.split('-');
-    return m ? new Date(Number(y), Number(m) - 1).toLocaleString('en-GB', { month: 'short', year: 'numeric' }) : y;
-  };
+  const fmt = (d?: string) => d ? formatCareerDate(d) : 'present';
   return `${fmt(job.startDate)} – ${fmt(job.endDate)}`;
 };
 ---
@@ -17,6 +13,7 @@ const period = (job: { startDate?: string; endDate?: string }) => {
     <header class="stack">
       <p class="eyebrow">Curriculum vitae</p>
       <h1>{resume.basics.name}</h1>
+      <img class="cv-portrait no-print" src="/assets/ahmed-mazen-portrait.png" alt="Ahmed Mazen, formal portrait" width="96" height="118" />
       <p class="role" style="font-family: var(--font-mono); color: var(--accent)">{resume.basics.label}</p>
       <p class="muted">{profile.roleLine} · {profile.venture}</p>
       <p class="prose">{resume.basics.summary}</p>
@@ -98,6 +95,7 @@ const period = (job: { startDate?: string; endDate?: string }) => {
 
     <section aria-labelledby="edu-h" class="prose">
       <h2 id="edu-h">Education and certifications</h2>
+      <p><a href="/credentials">Documentary evidence and track record</a> · <a href="/about#career">Career timeline</a> · <a href="/services">Consulting engagements</a></p>
       <p><strong>Education:</strong> {resume.education.map((e) => `${e.studyType} (${e.area}), ${e.institution}`).join('; ')}.</p>
       <p><strong>Certifications:</strong> {resume.certificates.map((c) => c.name).join(', ')}.</p>
       <p><strong>Frameworks practised:</strong> {resume.frameworks.join(', ')}.</p>

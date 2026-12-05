@@ -1,0 +1,28 @@
+---
+import FilterPanel from './FilterPanel.astro';
+import { domains, type DomainEntry } from '../data/domains';
+const entries: readonly DomainEntry[] = domains;
+---
+<section id="domain-matrix" class="stack" aria-labelledby="domain-heading">
+  <h2 id="domain-heading">Domains, technologies &amp; evidence</h2>
+  <p class="prose">Explore how architecture skills connect to project work and career experience. Project pages state their implementation and validation status.</p>
+  <FilterPanel id="domains" label="Filter domain and technology matrix" filters={[
+    { key: 'domain', label: 'Domain', options: domains.map(entry => entry.domain) },
+    { key: 'technology', label: 'Technology', options: [...new Set(domains.flatMap(entry => [...entry.technologies]))].sort() },
+  ]}>
+    <div class="grid-2">
+      {entries.map(entry => (
+        <article class="card stack" data-filter-values={JSON.stringify({ domain: [entry.domain], technology: entry.technologies })}>
+          <h3>{entry.domain}</h3>
+          <p class="small muted">{entry.technologies.join(' · ')}</p>
+          <p>{entry.application}</p>
+          <ul class="link-list">
+            {entry.projects.map(project => <li><a href={project.href}>{project.label}</a></li>)}
+            <li><a href={`/about#career-${entry.careerId}`}>Career experience</a></li>
+            {'credentialId' in entry && <li><a href={`/credentials#${entry.credentialId}`}>Documentary evidence</a></li>}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </FilterPanel>
+</section>

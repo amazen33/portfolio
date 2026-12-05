@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCatalog from '../components/ServiceCatalog.astro';
+import { consultantPositioning } from '../data/services';
+---
+<Base title="Consulting services" description={consultantPositioning.summary}>
+  <article class="stack-lg">
+    <header class="stack">
+      <h1>Focused consulting engagements</h1>
+      <p class="lede">{consultantPositioning.summary}</p>
+      <p class="prose">Each engagement starts with an agreed question, bounded scope and evidence for acceptance. Duration ranges are proposals, refined after discovery.</p>
+    </header>
+    <ServiceCatalog />
+    <p class="prose">Resilience validation requires an authorized, instrumented environment. Explore the modeled scenarios and experiment roadmap in <a href="https://chaos.amazen33.dev/">ChaosAI</a>.</p>
+  </article>
+</Base>

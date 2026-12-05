@@ -6,7 +6,7 @@
 
 ## Context
 
-The portfolio targets readers in the US, the EU and the Middle East (KSA/UAE). It runs on standard Cloudflare plans
+The portfolio targets readers in the US, the EU and the Middle East (KSA and regional). It runs on standard Cloudflare plans
 (Free, Pro, Business), without the Enterprise Data Localization Suite. We want to show how to design for data residency
 on those plans, and to be precise about what they do not guarantee.
 
@@ -32,10 +32,10 @@ on those plans, and to be precise about what they do not guarantee.
 3. **US placement (demonstrated, without a residency claim):** D1 has no `us` jurisdiction, so US synthetic records use a D1
    location hint (`enam` or `wnam`). This is labelled "placement preference, not a residency guarantee". KV jurisdictions are
    not used; they are in private beta.
-4. **KSA/UAE (MENA) pattern: honest version.** On standard plans, the proxy and Tunnel decrypt at a global edge, so they
+4. **KSA and regional (MENA) pattern: honest version.** On standard plans, the proxy and Tunnel decrypt at a global edge, so they
    **cannot** deliver "decrypt only in-region". The site documents Twinfra's ADR-0041 instead:
    - **Mode S4:** layer-4 scrubbing with TLS passthrough; TLS, WAF and logs in-region.
-   - **Mode R7:** Regional Services, which lists KSA and UAE, under an Enterprise contract.
+   - **Mode R7:** Regional Services, which lists KSA, under an Enterprise contract.
    - The demo shows the in-region half in the Twinfra dev environment when it is published (ADR-0037): TLS termination, the WAF and in-region logs.
 5. **Encrypt before the edge (envelope encryption), with the keys in the right place.**
    - Sensitive demo payloads are encrypted **before** they reach Cloudflare: in the browser (WebCrypto AES-256-GCM with a fresh

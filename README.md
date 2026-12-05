@@ -1,7 +1,7 @@
 # amazen33.dev
 
-Portfolio and live CV of **Ahmed Mazen**, Enterprise Solution Architect & Technical Team Lead
-(Principal Solution Architect · Cloud, Platform & Application Modernisation · Founder & Product Lead, Twinfra).
+Portfolio and live CV of **Ahmed Mazen**, Independent Enterprise Consultant and Principal Solution Architect.
+Architecture advisory, application modernisation, sovereign cloud and applied AI across four regional markets.
 
 - **Stack:** Astro (static) on Cloudflare Pages, with Pages Functions for edge features. See [ADR-0001](docs/adr/0001-hosting.md).
 - **Residency and sovereignty:** what standard Cloudflare plans do and do not guarantee. See [ADR-0002](docs/adr/0002-data-residency-on-standard-plans.md).
@@ -28,9 +28,18 @@ No deploy token is stored in this repository.
 ## Content
 
 - `src/data/profile.ts`: identity and links.
-- `src/data/resume.json`: the CV, in JSON Resume format.
+- `src/data/career.ts` and `credentials.ts`: career dates, source distinctions and public evidence summaries.
+- `src/data/resume.ts`: CV view assembled from those records and the remaining strengths and skills in `resume.json`.
+- `src/data/services.ts`: advisory and sprint scope, proposed duration and acceptance criteria.
+- `src/data/featuredSystems.ts` and `githubReadme.ts`: architecture cards and the palette-aware profile export.
+- `public/credentials/sanitized/`: flattened public document extracts. Original documents and confidential agreements remain outside Git.
+- `public/assets/ahmed-mazen-portrait.png`: the owner-supplied portrait. The updated CV contained no embedded image.
 - `src/data/work.ts` and `src/pages/work/*`: case studies. Every claim traces to a public repository.
 - `src/data/writing.ts` and `src/pages/writing/*`: technical articles, such as the Product Security Architecture Framework (PSAF).
+
+The default palette is Midnight Navy and Burnished Gold. Palette choices persist locally. Fontsource serves Plus Jakarta Sans, Playfair Display and JetBrains Mono from the build.
+
+Credential downloads are redacted and cropped extracts. They preserve original historical lettering while public role descriptions emphasize current application modernisation practice. English summaries accompany the Arabic employment letters. Conflicting certificate and CV dates are retained as notes.
 
 ## Licence
 

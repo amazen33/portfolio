@@ -1,0 +1,18 @@
+---
+import Diagram from './Diagram.astro';
+import { featuredSystems } from '../data/featuredSystems';
+---
+<section id="work" class="stack" aria-labelledby="featured-heading">
+  <h2 id="featured-heading">Featured <em class="editorial">systems</em></h2>
+  <p class="prose">Explore the system boundaries and engineering decisions. Each repository documents its current implementation status.</p>
+  <div class="grid-2">
+    {featuredSystems.map(system => (
+      <article class="card stack">
+        <h3><a href={system.href}>{system.name}</a></h3>
+        <p>{system.summary}</p>
+        <p class="small muted">{system.status}</p>
+        <details><summary>Explore architecture</summary><Diagram code={system.diagram} caption={`${system.name} · conceptual topology`} /></details>
+      </article>
+    ))}
+  </div>
+</section>

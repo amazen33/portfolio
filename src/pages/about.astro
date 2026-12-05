@@ -1,11 +1,13 @@
 ---
+import OriginChapters from '../components/OriginChapters.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+import DomainMatrix from '../components/DomainMatrix.astro';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
 ---
 <Base title="About" description={`About ${profile.name}: ${profile.roleLine}.`}>
   <article class="stack-lg">
-    <header class="portrait-head">
-      <img class="portrait" src="/ahmed-mazen.webp" width="144" height="144" alt={`Portrait of ${profile.name}`} />
+    <header>
       <div class="stack">
         <p class="eyebrow">About</p>
         <h1>{profile.name}</h1>
@@ -14,9 +16,9 @@ import { profile } from '../data/profile';
     </header>
     <div class="stack prose">
       <p>
-        I'm an Enterprise Solution Architect and technical team lead with {profile.experience} years across banking, fintech,
+        I'm an Independent Enterprise Consultant with {profile.experience} years across banking, fintech,
         telecom, Saudi government platforms, education, IoT and enterprise platforms. I started in Java/Jakarta EE, IBM
-        WebSphere, Db2, MQ and FileNet, Oracle and ISO 8583 banking middleware, and now combine J2EE/JSF modernisation with
+        WebSphere, Db2, MQ and FileNet, Oracle and ISO 8583 banking middleware, and now combine Java EE / JSF modernisation with
         cloud and network architecture, Amazon DynamoDB, microservices, ESB/API integration, event streaming, cybersecurity
         and resilience.
       </p>
@@ -27,13 +29,16 @@ import { profile } from '../data/profile';
         PCI DSS 4.0 controls and applied AI. I treat licences, security boundaries and evidence as first-class design inputs.
       </p>
       <p>
-        Today I'm a Principal Solution Architect at Synechron in Riyadh, on the Tahakom engagement, leading enterprise
-        architecture across Java, cloud, platform engineering, cybersecurity and AI. Before that I consulted independently on
-        IoT platform modernisation, cloud networking, fintech integration and security for the UAE and Iraq markets. I'm also
+        My track record includes enterprise architecture across Java, cloud, platform engineering, cybersecurity and AI,
+        including the Independent Consultant engagement. I have also consulted independently on
+        IoT platform modernisation, cloud networking, fintech integration and security for the Remote International. I'm also
         building <a href="/work/twinfra">Twinfra</a>, an MIT-licensed, AWS-compatible private cloud, and I write about security
         architecture: see the <a href="/writing/psaf">Product Security Architecture Framework (PSAF)</a>.
       </p>
       <p class="muted">{profile.location}.</p>
     </div>
+    <OriginChapters />
+    <CareerTimeline />
+    <DomainMatrix />
   </article>
 </Base>

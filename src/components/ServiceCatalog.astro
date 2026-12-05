@@ -1,0 +1,23 @@
+---
+import { services, type ConsultingOffering } from '../data/services';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const offerings: readonly ConsultingOffering[] = services;
+---
+<div class="grid-2">
+  {offerings.map(service => (
+    <article id={service.id} class="card stack">
+      <h2 class="h3">{service.name}</h2>
+      <p>{service.summary}</p>
+      <p class="small muted">{service.proposedDuration.status} · {service.proposedDuration.min}–{service.proposedDuration.max} {service.proposedDuration.unit}</p>
+      {!compact && (
+        <>
+          <h3>Prerequisites</h3><ul>{service.prerequisites.map(item => <li>{item}</li>)}</ul>
+          <h3>Deliverables</h3><ul>{service.deliverables.map(item => <li>{item}</li>)}</ul>
+          <h3>Acceptance criteria</h3><ul>{service.acceptanceCriteria.map(item => <li>{item}</li>)}</ul>
+        </>
+      )}
+      <a href={compact ? `/services#${service.id}` : service.action.href}>{compact ? 'Explore this engagement' : service.action.label}</a>
+    </article>
+  ))}
+</div>

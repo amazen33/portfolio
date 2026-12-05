@@ -1,11 +1,14 @@
-// Single source for identity and links. Content v3 (2026-11-24): the Enterprise Solution Architect CV is the source of truth.
+import { consultantPositioning } from './services';
+
+// Shared public identity and links.
 export const profile = {
   name: 'Ahmed Mazen',
-  title: 'Enterprise Solution Architect & Technical Team Lead',
-  roleLine: 'Principal Solution Architect · Cloud, Platform & Application Modernisation',
+  title: consultantPositioning.title,
+  roleLine: consultantPositioning.summary,
   venture: 'Founder & Product Lead, Twinfra',
-  location: 'Based in Cairo · Open to GCC on-site, remote and Egypt roles',
+  location: 'Based in Cairo · Advisory and focused engagements across Egypt and GCC markets',
   experience: '21+',
+  markets: ['Egypt', 'Saudi Arabia', 'Kuwait', 'Qatar'],
   tagline:
     'I define target-state architectures, roadmaps, standards and governance, and guide delivery from discovery to operations: from national government integrations to banking and fintech payment streams.',
   email: 'hello@amazen33.dev',
@@ -16,7 +19,9 @@ export const profile = {
 
 export const nav = [
   { href: '/cv', label: 'CV' },
+  { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
+  { href: '/credentials', label: 'Credentials' },
   { href: 'https://chaos.amazen33.dev/', label: 'Lab' },
   { href: '/writing/psaf', label: 'PSAF' },
   { href: '/how-i-work', label: 'How I work' },
