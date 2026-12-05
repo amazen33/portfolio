@@ -29,7 +29,7 @@ const entries = [
   ...foundations.map(record => ({
     id: record.id, date: record.awarded, title: record.title, organization: record.issuer,
     summary: record.summary, period: formatCareerDate(record.awarded), countries: ['Egypt'],
-    evidence: [{ id: record.id, label: record.evidenceStatus }],
+    evidence: record.kind === 'education' ? [] : [{ id: record.id, label: record.evidenceStatus }],
   })),
   ...career.map((record: CareerRecord) => ({
     id: record.id, date: record.startDate, title: record.position, organization: record.name,
