@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.0.1 after publishing 2.0.0.
+
 ## [2.0.0] - 2026-12-05
 
 ### Changed
