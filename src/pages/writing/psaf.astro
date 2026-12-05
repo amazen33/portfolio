@@ -6,24 +6,25 @@ import { profile } from '../../data/profile';
 
 const meta = writing.find((w) => w.slug === 'psaf')!;
 const published = new Date(`${meta.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const modified = new Date(`${meta.modified}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-const toc = [
+const toc: [string, string, [string, string]?][] = [
   ['vision', 'Vision and mission'],
   ['principles', 'Foundational principles'],
   ['lifecycle', 'Product security lifecycle'],
-  ['domains', 'Enterprise security architecture domains'],
+  ['domains', 'Enterprise security architecture domains', ['quantum-readiness', 'Post-quantum cryptography readiness']],
   ['layers', 'Reference architecture layers'],
   ['supply-chain', 'Software supply chain trust model'],
-  ['ai', 'AI and agentic security extension'],
+  ['ai', 'AI and agentic security extension', ['financial-products', 'Financial products profile']],
   ['controls', 'PSAF control specification'],
   ['traceability', 'Standards and framework traceability'],
-  ['measurement', 'Security assurance and measurement'],
+  ['measurement', 'Security assurance and measurement', ['chaosai-assessment', 'ChaosAI lifecycle assessment']],
   ['maturity', 'PSAF maturity model'],
   ['exceptions', 'Security exceptions and risk acceptance'],
   ['roadmap', 'Implementation roadmap'],
   ['governance', 'Framework governance and evolution'],
   ['positioning', 'Framework positioning']
-] as const;
+];
 
 const principles = [
   ['Security by Design', 'Security requirements must be embedded into architecture and design decisions.'],
@@ -96,12 +97,12 @@ const domains = [
   ['Network & Zero Trust Security', 'Segmentation, traffic enforcement, trust boundaries'],
   ['Cloud & Infrastructure Security', 'Cloud, on-premises, containers, Kubernetes'],
   ['Data Security & Privacy', 'Confidentiality, integrity, retention, privacy'],
-  ['Cryptographic Security', 'PKI, encryption, signing, key management'],
+  ['Cryptographic Security', 'PKI, encryption, signing, key management, crypto agility, and post-quantum migration'],
   ['Software Supply Chain Security', 'Source, dependencies, builds, provenance'],
   ['Security Testing & Assurance', 'Automated and independent verification'],
   ['Security Operations', 'Detection, investigation, incident response'],
   ['Resilience Engineering', 'Availability, isolation, backup, recovery'],
-  ['AI & Agentic Security', 'Models, agents, tools, memory, AI governance']
+  ['AI & Agentic Security', 'Model and data provenance, agent authority, tool boundaries, and evidence from runtime controls']
 ] as const;
 
 const layers = [
@@ -156,11 +157,21 @@ const controlFields = [
 const references = ['NIST CSF 2.0', 'NIST SP 800-218 (SSDF)', 'ISO/IEC 27001:2022', 'ISO/IEC 42001', 'ISO 22301', 'OWASP ASVS', 'OWASP SAMM', 'OWASP API Security', 'NIST SP 800-207', 'NIST AI RMF and AI 600-1', 'SLSA', 'MITRE ATT&CK and MITRE ATLAS', 'CIS Controls and CIS Benchmarks', 'Applicable cloud security and Kubernetes guidance'];
 
 const measures = [
-  { name: 'Coverage', items: ['Percentage of applications with documented threat models', 'Percentage of assets inventoried', 'Percentage of workloads with enforced identity'] },
-  { name: 'Effectiveness', items: ['Critical vulnerabilities detected before production', 'Security test pass rates', 'Unauthorized access attempts successfully blocked'] },
+  { name: 'Coverage', items: ['Percentage of applications with documented threat models', 'Percentage of assets inventoried', 'Percentage of workloads with enforced identity', 'Percentage of critical cryptographic dependencies inventoried with an owner and migration status'] },
+  { name: 'Effectiveness', items: ['Critical vulnerabilities detected before production', 'Security test pass rates', 'Unauthorized access attempts successfully blocked', 'Protected tool dispatches without a current allow or required approval'] },
   { name: 'Operational performance', items: ['MTTD and MTTR', 'Vulnerability remediation time', 'Security incident containment time'] },
-  { name: 'Integrity and trust', items: ['Percentage of releases with verified provenance', 'Percentage of signed artifacts verified before deployment', 'Percentage of recovery tests passing integrity checks'] }
+  { name: 'Integrity and trust', items: ['Percentage of releases with verified provenance', 'Percentage of signed artifacts verified before deployment', 'Percentage of recovery tests passing integrity checks', 'Percentage of sampled financial decisions reproducible from a versioned rule set and input snapshot'] }
 ];
+
+const chaosAssessment = [
+  ['GOVERN', 'Ownership and policy are prerequisites in the experiment methodology.', 'Name control and risk owners. Approve scope, expected behavior, and exception expiry.'],
+  ['IDENTIFY', 'The dependency diagram and scenario blast radius show expected exposure.', 'Inventory agents, tools, data flows, and cryptographic dependencies. Confirm which paths carry real traffic.'],
+  ['PREVENT', 'Malformed model output and untrusted observations illustrate the tool boundary.', 'Capture schema rejection, provenance checks, and evidence that untrusted data cannot grant authority.'],
+  ['PROTECT', 'Authorization outage and denied-tool scenarios model fail-closed dispatch. Attested inference is a reference design.', 'Correlate policy decisions with dispatch records. Verify that invalid attestation prevents the release of protected data.'],
+  ['VERIFY', 'The seven-step experiment methodology defines hypotheses and illustrative gates.', 'Measure service recovery and independently reconcile business records and security decisions.'],
+  ['DETECT & RESPOND', 'The topology identifies observability and audit dependencies.', 'Demonstrate alerting on denied or anomalous actions, correlation across services, and timely revocation or containment.'],
+  ['RECOVER & IMPROVE', 'Interrupted tools and failed canaries model safe retry and rollback.', 'Rehearse recovery, reconcile durable effects, and verify that recovery preserves authorization and cryptographic policy.']
+] as const;
 
 const maturity = [
   ['L0', 'Undefined', 'No consistent security controls'],
@@ -171,38 +182,44 @@ const maturity = [
 ] as const;
 
 const roadmap = [
-  { name: 'Establish', items: ['Define scope and business context', 'Establish security governance', 'Inventory assets and data', 'Define security baselines', 'Establish threat modeling'] },
-  { name: 'Architect', items: ['Define trust boundaries', 'Establish identity architecture', 'Define cloud and infrastructure controls', 'Design data security and cryptographic controls', 'Establish secure architecture patterns'] },
-  { name: 'Engineer', items: ['Implement secure SDLC', 'Secure CI/CD', 'Integrate automated security testing', 'Establish SBOM and provenance generation', 'Apply Zero Trust controls'] },
-  { name: 'Assure', items: ['Validate control effectiveness', 'Verify artifacts and deployments', 'Establish evidence collection', 'Perform security assessments', 'Measure maturity'] },
-  { name: 'Operate & Improve', items: ['Implement security monitoring', 'Establish incident response', 'Validate resilience and recovery', 'Perform continuous control assessments', 'Improve architecture based on evidence and lessons learned'] }
+  { name: 'Establish', items: ['Define scope and business context', 'Establish security governance', 'Inventory assets, data, agent capabilities, and cryptographic dependencies', 'Define security baselines', 'Establish threat modeling'] },
+  { name: 'Architect', items: ['Define trust boundaries and secure architecture patterns', 'Establish identity and authorization architecture', 'Define cloud and infrastructure controls', 'Design data security and cryptographic controls', 'Prioritize cryptographic migration and identify supplier dependencies', 'Define decision and review contracts for financial workflows'] },
+  { name: 'Engineer', items: ['Implement secure SDLC', 'Secure CI/CD', 'Integrate automated security testing', 'Establish SBOM and provenance generation', 'Apply Zero Trust controls', 'Pilot policy-governed cryptographic profiles on a priority path'] },
+  { name: 'Assure', items: ['Collect evidence and continuously assess control effectiveness', 'Verify artifacts and deployments', 'Reconcile transaction and dispatch evidence independently of service recovery', 'Replay financial decisions and verify cryptographic interoperability where applicable', 'Perform security assessments and measure maturity'] },
+  { name: 'Operate & Improve', items: ['Implement security monitoring', 'Establish incident response', 'Validate resilience and recovery', 'Track cryptographic exceptions and legacy retirement', 'Reassess after model, policy, or cryptographic dependency changes', 'Improve architecture based on evidence and lessons learned'] }
 ];
 ---
 <Base
   title="Product Security Architecture Framework (PSAF)"
-  description="PSAF: a unified, evidence-driven framework for securing digital products across governance, architecture, supply chain, operations and AI/agentic systems. Version 0.2."
-  article={{ headline: meta.title, published: meta.published }}
+  description={meta.summary}
+  article={{ headline: meta.title, published: meta.published, modified: meta.modified }}
 >
   <article class="stack-lg article">
     <header class="stack">
       <p class="eyebrow"><a href="/writing">Writing</a> · {meta.kicker}</p>
       <h1>Product Security Architecture Framework (PSAF)</h1>
       <p class="lede">
-        One architecture-driven, evidence-based way to secure a digital product across its whole lifecycle: from governance and
-        threat modeling to supply chain, operations and AI agents.
+        An architecture-driven way to secure products across their lifecycle. This revision uses ChaosAI to connect
+        agentic security to verifiable controls and adds profiles for financial decision integrity and post-quantum readiness.
       </p>
       <dl class="facts small">
         <div><dt>Version</dt><dd>{meta.version} · Enhanced architecture proposal</dd></div>
         <div><dt>Category</dt><dd>Enterprise product security engineering and assurance</dd></div>
-        <div><dt>Scope</dt><dd>Hybrid enterprise, cloud-native, distributed systems, software supply chains, AI/agentic systems</dd></div>
+        <div><dt>Scope</dt><dd>Hybrid and cloud-native enterprise systems, software supply chains, agentic AI, financial products, and cryptographic migration</dd></div>
         <div><dt>Published</dt><dd><time datetime={meta.published}>{published}</time> · {profile.name} · {meta.readingTime}</dd></div>
+        <div><dt>Updated</dt><dd><time datetime={meta.modified}>{modified}</time></dd></div>
       </dl>
     </header>
 
     <nav class="toc prose" aria-labelledby="toc-h">
       <h2 id="toc-h" class="eyebrow">Contents</h2>
       <ol>
-        {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        {toc.map(([id, label, child]) => (
+          <li>
+            <a href={`#${id}`}>{label}</a>
+            {child && <div class="small"><a href={`#${child[0]}`}>{child[1]}</a></div>}
+          </li>
+        ))}
       </ol>
     </nav>
 
@@ -262,7 +279,56 @@ const roadmap = [
           <tbody>{domains.map(([d, r]) => <tr><td><strong>{d}</strong></td><td>{r}</td></tr>)}</tbody>
         </table>
       </div>
-      <p class="prose">These are complementary architecture domains, not independent silos.</p>
+      <p class="prose">Review the dependencies between domains whenever a control changes.</p>
+
+      <section class="stack prose" aria-labelledby="quantum-readiness">
+        <h3 id="quantum-readiness">Post-quantum cryptography readiness</h3>
+        <p>
+          Prioritize preparations for a cryptographically relevant quantum computer based on how long data must
+          remain confidential, how long signatures must remain trustworthy, and how long critical dependencies take
+          to migrate. Traffic captured today can threaten long-lived confidentiality if its key establishment later breaks.
+        </p>
+        <ol>
+          <li>
+            <strong>Inventory cryptographic dependencies.</strong> Record the algorithm and purpose, protocol, affected
+            data or artifact, owner, termination point, library or provider, key store, and migration status. Cover
+            TLS and mTLS, PKI, signing and verification, envelope encryption, backups, and vendor attestation chains.
+          </li>
+          <li>
+            <strong>Plan by risk and dependency.</strong> Prioritize externally exposed key establishment protecting
+            long-lived secrets and signature trust chains that must remain verifiable. Identify supplier, interoperability,
+            and key-management dependencies. Assign an owner and a migration milestone to each priority path.
+          </li>
+          <li>
+            <strong>Design for crypto agility.</strong> Version algorithm policies, trust stores, key and signature formats,
+            and compatibility rules. Use maintained implementations and approved protocol profiles. Pilot hybrid modes where
+            the relevant protocol profile and peers support them. Deny negotiation below the active policy.
+          </li>
+          <li>
+            <strong>Verify the negotiated and recovered state.</strong> Measure interoperability, handshake latency, certificate
+            and signature sizes, key rotation, and rollback. Record what each connection negotiated and which signature chains
+            validated. Exercise restores and preserve verification for historical records. Keep any temporary compatibility
+            exception in the risk register with an owner and an expiry.
+          </li>
+        </ol>
+        <p>
+          Plan key establishment and signatures separately. ML-KEM establishes shared secrets. ML-DSA and SLH-DSA
+          provide digital signatures. For confidential AI, assess the session key establishment, TLS authentication, and the
+          attestation endorsement chain independently. A claim about the full path requires evidence for every dependency it covers.
+        </p>
+        <p>
+          Track each path from inventory through pilot, rollout, and retirement of the legacy profile. Close migration
+          only when the owner can show that required peers interoperate, recovery stays within policy, and any remaining
+          legacy verification is isolated to its approved historical purpose. Report unresolved supplier dependencies separately.
+        </p>
+        <p>
+          <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 (ML-KEM)</a> ·
+          <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 (ML-DSA)</a> ·
+          <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 (SLH-DSA)</a> ·
+          <a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547 (transition)</a> ·
+          <a href="https://doi.org/10.6028/NIST.CSWP.39-upd1">NIST guidance on crypto agility</a>
+        </p>
+      </section>
     </section>
 
     <section class="stack" aria-labelledby="layers">
@@ -297,7 +363,12 @@ const roadmap = [
 
     <section class="stack" aria-labelledby="ai">
       <h2 id="ai"><span class="sec">7</span>AI and agentic security extension</h2>
-      <p class="prose">AI systems introduce additional attack surfaces and security responsibilities. PSAF extends its control model to cover them.</p>
+      <p class="prose">
+        Inference generates outputs and proposes actions. The harness assembles context and coordinates execution.
+        Governance authorizes sensitive actions, and enterprise services enforce domain rules and commit business state.
+        Record these enforcement boundaries when a product adds models, agent tools, Model Context Protocol (MCP) servers,
+        or retrieval-augmented generation (RAG).
+      </p>
       <div class="grid-3">
         {ai.map((g) => (
           <div class="card">
@@ -307,8 +378,69 @@ const roadmap = [
         ))}
       </div>
       <blockquote class="callout prose">
-        AI agents must never inherit unrestricted authority simply because an upstream user or service has authenticated successfully.
+        Require a current, explicit authorization decision before dispatching a protected action.
       </blockquote>
+      <div class="prose stack">
+        <h3>Enforce trust in both directions</h3>
+        <ul>
+          <li>Validate every tool proposal. Authorize it against the caller and agent identities, delegated scope, tenant, resource ownership, and current policy. Deny protected dispatch when an explicit allow is unavailable.</li>
+          <li>Bind required human approval to the exact invocation, canonical payload, relevant business state, and validity window. Reauthorize and obtain renewed approval as required after a material change.</li>
+          <li>Verify provenance, schema, and content before adding tool results, MCP metadata, or retrieved documents to context. Keep that data below the authority of system instructions and enterprise policy.</li>
+          <li>Apply the same controls to fallbacks and retries. After an interrupted write, reconcile durable effects before replay. Record decisions, approvals, dispatches, and outcomes with a correlation ID and scoped telemetry.</li>
+        </ul>
+        <h3>Verify confidential inference and downstream disclosure</h3>
+        <p>
+          Where confidentiality requires attestation, verify freshness and approved workload measurements.
+          Bind the TLS endpoint key to the attested workload and require proof of possession before sending protected data.
+          Govern the separate safety or telemetry boundary with minimum disclosure, controlled key access, and retention.
+          Keep authorization and controls required before release in the synchronous path. Use asynchronous review
+          for detection, audit, and response.
+        </p>
+        <p>
+          <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST GenAI risk profile</a> ·
+          <a href="https://csrc.nist.gov/pubs/sp/800/218/a/final">NIST SSDF profile for AI models</a> ·
+          <a href="https://www.rfc-editor.org/rfc/rfc9334.html">IETF remote attestation architecture</a>
+        </p>
+      </div>
+
+      <section class="stack prose" aria-labelledby="financial-products">
+        <h3 id="financial-products">Financial products profile</h3>
+        <p>
+          Keep the extraction model, decision engine, and analyst workflow on independently versioned interfaces.
+          The decision engine consumes a validated input snapshot so changes in AI extraction can be evaluated
+          independently of the rules that govern financial decisions.
+        </p>
+        <ol>
+          <li>
+            <strong>Contract-first AI ingestion.</strong> Before extracted data reaches scoring, validate a versioned
+            schema, source provenance, and field-level confidence against calibrated thresholds. Route missing,
+            ambiguous, or low-confidence data to human review. Hold scoring until corrected fields pass validation.
+            Record the source, extraction model and threshold versions, corrections, and accepted snapshot.
+          </li>
+          <li>
+            <strong>Deterministic decisioning.</strong> Preserve the accepted input snapshot, scoring engine and rule-set
+            versions, effective policy, rounding rules, and time-specific reference data. Replay those inputs to reproduce
+            the score and its reasons without rerunning extraction. Link each reason to the applicable rule and input.
+            Record the original decision before any override.
+          </li>
+          <li>
+            <strong>Auditable human intervention.</strong> Store reviews and overrides as append-only events with the
+            decision ID, analyst identity, timestamp, rationale, and any change from the prior outcome. Verify override
+            authority. Restrict access to the evidence and apply the product’s retention policy.
+          </li>
+        </ol>
+        <p>
+          <strong>Example acceptance test.</strong> A payslip has an uncertain monthly income field. Confirm that
+          scoring waits for review and revalidation. After upgrading the extractor, replay the original accepted snapshot
+          with the recorded scoring configuration. Require the same score and reason codes. If an authorized analyst
+          changes the outcome, verify that the event history preserves both decisions and explains the change.
+        </p>
+        <p>
+          Before promoting a new extractor, compare field errors, review rates, and downstream decision changes on
+          representative cases against approved tolerances. Assign the decision owner responsibility for accepting
+          changes that affect outcomes.
+        </p>
+      </section>
     </section>
 
     <section class="stack" aria-labelledby="controls">
@@ -366,12 +498,26 @@ const roadmap = [
           </ul>
         </div>
       </div>
+      <div class="prose stack">
+        <h3>Proposed control profiles</h3>
+        <ul>
+          <li><code>PSAF-AI-001</code> <strong>Protected agent dispatch.</strong> The agent service owner verifies authorization, required approval, and output trust on each protected path. Retain correlated policy, approval, dispatch, and outcome records. Check denied, unavailable, and changed-approval cases at release and after policy changes. See the <a href="#ai">agentic security extension</a>.</li>
+          <li><code>PSAF-AI-002</code> <strong>Financial decision integrity.</strong> The decision system owner verifies validated ingestion, reproducible scoring, and an append-only analyst trail before model or rule changes. Retain input and rule versions, replay results, and the review history. See the <a href="#financial-products">financial products profile</a>.</li>
+          <li><code>PSAF-CRYPTO-001</code> <strong>Cryptographic migration assurance.</strong> The cryptographic service owner verifies priority paths at rollout and after provider or policy changes. Retain the inventory, negotiation and signing evidence, interoperability results, and a permitted restore or fallback record. See <a href="#quantum-readiness">post-quantum readiness</a>.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="stack prose" aria-labelledby="traceability">
       <h2 id="traceability"><span class="sec">9</span>Standards and framework traceability</h2>
       <p>PSAF maintains a versioned cross-reference to established industry standards. Primary references:</p>
       <ul class="cols">{references.map((r) => <li>{r}</li>)}</ul>
+      <p>
+        The <a href="#ai">AI extension</a> also draws on NIST SP 800-218A and RFC 9334.
+        The <a href="#quantum-readiness">migration profile</a> references FIPS 203, 204, and 205,
+        NIST IR 8547, and NIST CSWP 39. These references guide design. The proposed profiles still need
+        implementation evidence and formal control mappings.
+      </p>
       <p>Every mapping must identify:</p>
       <ul>
         <li>Reference standard and version.</li>
@@ -396,6 +542,34 @@ const roadmap = [
         ))}
       </div>
       <p class="prose">Each measurement must have a defined calculation, target, owner, reporting period, and evidence source.</p>
+
+      <section class="stack" aria-labelledby="chaosai-assessment">
+        <h3 id="chaosai-assessment">ChaosAI lifecycle assessment</h3>
+        <p class="prose">
+          ChaosAI is a worked example for applying PSAF. Its 18 scenarios span five failure domains and illustrate
+          expected behavior across a six-plane topology. The scenario model supplies hypotheses and proposed gates. A controlled run in a
+          separately instrumented environment supplies the telemetry, decision records, and durable outcomes
+          needed to evaluate those gates. <a href="https://chaos.amazen33.dev/">Explore ChaosAI Architecture</a>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">PSAF capability</th><th scope="col">What ChaosAI shows</th><th scope="col">Evidence an implementation needs</th></tr>
+            </thead>
+            <tbody>
+              {chaosAssessment.map(([capability, lab, evidence]) => (
+                <tr><th scope="row">{capability}</th><td>{lab}</td><td>{evidence}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">
+          The <a href="https://chaos.amazen33.dev/#experiment-roadmap">ChaosAI experiment roadmap</a> starts with
+          a proposed Toxiproxy latency experiment on one Spring Boot–PostgreSQL write path. Measure recovery with OpenTelemetry
+          and reconcile database records independently to check for duplicate or partial writes. Financial scoring
+          and post-quantum migration remain future verification targets outside the current lab model.
+        </p>
+      </section>
     </section>
 
     <section class="stack" aria-labelledby="maturity">
@@ -459,6 +633,11 @@ const roadmap = [
         <li>Publicly documented change history.</li>
       </ul>
       <p>Every release must specify its framework version, referenced standards versions, changes, and known limitations.</p>
+      <p>
+        Reassess affected controls when models, agent privileges, tool contracts, or providers change, and when
+        cryptographic standards, vendor support, or algorithm policies change. Record which evidence remains valid
+        and which verification must be repeated.
+      </p>
     </section>
 
     <section class="stack prose" aria-labelledby="positioning">
