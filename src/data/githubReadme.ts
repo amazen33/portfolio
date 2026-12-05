@@ -9,20 +9,11 @@ export const paletteColors = {
 
 export function generateGithubReadme(palette: keyof typeof paletteColors = 'gold'): string {
   const colors = paletteColors[palette];
-  const banner = new URL('https://capsule-render.vercel.app/api');
-  banner.search = new URLSearchParams({
-    type: 'waving', color: `0:071124,50:0F294A,100:${colors.end}`, height: '230',
-    text: 'Ahmed Mazen', fontColor: 'F8FAFC', fontSize: '48',
-    desc: 'Principal Solution Architect · Sovereign Cloud, Modernisation & Applied AI',
-    descColor: colors.soft, descSize: '16',
-  }).toString();
   const badge = (message: string) => `![${message}](https://img.shields.io/badge/${encodeURIComponent(message).replaceAll('-', '--')}-${colors.accent}?style=flat&labelColor=071124&color=${colors.accent})`;
   const systems = featuredSystems.map(system =>
     `| [${system.name}](${system.href.startsWith('/') ? 'https://amazen33.dev' + system.href : system.href}) | ${system.summary} | ${system.status} |`
   ).join('\n');
-  return `![Ahmed Mazen](${banner.href})
-
-[Portfolio](https://amazen33.dev/) · [ChaosAI Lab](https://chaos.amazen33.dev/) · [LinkedIn](https://www.linkedin.com/in/amazen33) · [Email](mailto:hello@amazen33.dev)
+  return `[Portfolio](https://amazen33.dev/) · [ChaosAI Lab](https://chaos.amazen33.dev/) · [LinkedIn](https://www.linkedin.com/in/amazen33) · [Email](mailto:hello@amazen33.dev)
 
 ${badge('21+ Years Enterprise IT')}
 ${badge('Independent Consultant (Riyadh, KSA)')}
