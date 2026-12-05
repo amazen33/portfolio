@@ -40,15 +40,15 @@ ai_and_workflow: [TensorFlow, Spring AI, RAG, Apache Ignite, Flowable, Apache Ai
 
 | Period | Practice and organization | Market |
 | --- | --- | --- |
-| 2026–present | Independent Consultant · Principal Cloud & Enterprise Architect | Riyadh and Remote International |
+| 2026–present | Independent Consultant · Principal Cloud & Enterprise Architect | Riyadh, Saudi Arabia · Remote International |
 | 2024–2025 | NTG Clarity · Telecom and distributed architecture | Saudi Arabia / Egypt |
-| 2022–2023 | NTG Clarity · IoTSquared enterprise IoT engagement | Riyadh |
-| 2020–2021 | Independent Consultant · IT-Blocks application modernisation | Cairo |
-| 2013–2018 | Raqmiyat / ELM · Government integration | Riyadh |
-| 2008–2011 | Informatique-eg · Enterprise platforms | Doha |
-| 2007 | Beshara Group · Enterprise application delivery | Sharq |
-| 2006–2007 | Intercom · Banking middleware and ISO 8583 | Cairo |
-| 2004–2005 | GATES · Enterprise Java development and IBM instruction | Giza |
+| 2022–2023 | NTG Clarity · IoTSquared enterprise IoT engagement | Riyadh, Saudi Arabia |
+| 2020–2021 | Independent Consultant · IT-Blocks application modernisation | Cairo, Egypt |
+| 2013–2018 | Raqmiyat / ELM · Government integration | Riyadh, Saudi Arabia |
+| 2008–2011 | Informatique-eg · Enterprise platforms | Doha, Qatar |
+| 2007 | Beshara Group · Enterprise application delivery | Sharq, Kuwait |
+| 2006–2007 | Intercom · Banking middleware and ISO 8583 | Cairo, Egypt |
+| 2004–2005 | GATES · Enterprise Java development and IBM instruction | Giza, Egypt |
 
 [Career dates, documentary evidence and reconciliation notes](https://amazen33.dev/credentials)
 
