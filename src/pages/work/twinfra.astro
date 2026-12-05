@@ -46,7 +46,7 @@ const diagram = `flowchart TB
         <li><span class="n">04</span><div><strong>Licence-clean.</strong> Twinfra's own code is MIT, and every dependency is permissively licensed and checked in CI.</div></li>
         <li><span class="n">05</span><div><strong>Regions with disaster-recovery partners.</strong> Each production region has a partner cluster (for example <code>cairo-1</code> with <code>cairo-2</code>), with asynchronous replication and a tested failover runbook.</div></li>
       </ul>
-      <Diagram code={diagram} caption="Target architecture, from decision records ADR-0029 to ADR-0041." source={{ label: 'decision log', href: 'https://github.com/amazen33/vCloud/tree/main/docs' }} />
+      <Diagram code={diagram} caption="Target architecture, from decision records ADR-0029 to ADR-0041." source={{ label: 'decision log', href: 'https://github.com/amazen33/twinfra/tree/main/docs' }} />
     </section>
 
     <section class="stack prose">
@@ -70,7 +70,7 @@ const diagram = `flowchart TB
         <li>PostgreSQL 18 with pgvector;</li>
         <li>a Keycloak-secured console with PKCE and MFA, behind an APISIX gateway.</li>
       </ul>
-      <p>The AWS API layer is the next phase. <a href="https://github.com/amazen33/vCloud">Repository →</a></p>
+      <p>The AWS API layer is the next phase. <a href="https://github.com/amazen33/twinfra">Repository →</a></p>
     </section>
   </article>
 </Base>

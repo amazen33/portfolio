@@ -1,88 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import EdgeCard from '../components/EdgeCard.astro';
+import OriginChapters from '../components/OriginChapters.astro';
+import FeaturedSystems from '../components/FeaturedSystems.astro';
+import StrategyKit from '../components/StrategyKit.astro';
+import ServiceCatalog from '../components/ServiceCatalog.astro';
+import DomainMatrix from '../components/DomainMatrix.astro';
 import { profile } from '../data/profile';
-import { work } from '../data/work';
-import { writing } from '../data/writing';
 ---
 <Base>
-  <div class="stack-lg">
-    <section class="hero">
-      <p class="eyebrow">{profile.name}</p>
-      <h1>{profile.title}</h1>
-      <p class="role">{profile.roleLine}</p>
-      <p class="lede">{profile.tagline}</p>
-      <div class="meta">
-        <span>{profile.venture}</span>
-        <span>{profile.location}</span>
-      </div>
-      <p class="prose muted">
-        {profile.experience} years building enterprise systems across banking, fintech, telecom, government, education, IoT and enterprise platforms.
-        I connect enterprise architecture (TOGAF, C4) with hands-on engineering: I write the decisions down, and I still read the code.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="/work">See the work</a>
-        <a class="btn secondary" href="/cv">Read the CV</a>
-        <a class="btn secondary" href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </section>
-
-    <section aria-labelledby="evidence-h">
-      <h2 id="evidence-h" class="eyebrow">Evidence, not adjectives</h2>
-      <div class="evidence">
-        <div><strong>{profile.experience}</strong><span>years of enterprise delivery</span></div>
-        <div><strong>6</strong><span>sectors: banking, fintech, telecom, government, education, IoT</span></div>
-        <div><strong>9</strong><span>CI checks on every Twinfra change, re-testing 6 earlier releases</span></div>
-        <div><strong>0</strong><span>copyleft dependencies allowed by Twinfra's licence policy</span></div>
-      </div>
-    </section>
-
-    <section aria-labelledby="work-h">
-      <div class="section-head">
-        <p class="eyebrow">Featured work</p>
-        <h2 id="work-h">Products and reference architectures</h2>
-      </div>
-      <div class="grid-3">
-        {work.map((w) => (
-          <article class="card">
-            <p class="eyebrow">{w.kicker}</p>
-            <h3><a href={`/work/${w.slug}`}>{w.name}</a></h3>
-            <p>{w.summary}</p>
-            <div class="tags"><span class={`tag ${w.status.tone}`}>{w.status.label}</span></div>
-            <a class="more" href={`/work/${w.slug}`}>Read the case study →</a>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section aria-labelledby="writing-h">
-      <div class="section-head">
-        <p class="eyebrow">Writing</p>
-        <h2 id="writing-h">Latest article</h2>
-      </div>
-      {writing.slice(0, 1).map((w) => (
-        <article class="card">
-          <p class="eyebrow">{w.kicker}</p>
-          <h3><a href={`/writing/${w.slug}`}>{w.title}</a></h3>
-          <p class="prose">{w.summary}</p>
-          <a class="more" href={`/writing/${w.slug}`}>Read the article →</a>
-        </article>
-      ))}
-    </section>
-
-    <section aria-labelledby="practice-h">
-      <div class="section-head">
-        <p class="eyebrow">How I work</p>
-        <h2 id="practice-h">Decisions first, evidence always</h2>
-      </div>
-      <p class="prose">
-        Every significant choice is a written decision record. Licences are checked in CI. Static checks and live results are
-        reported separately, and nothing is "done" until a tester signs it off. AI agents help me deliver, under human governance:
-        no agent approves its own work.
-      </p>
-      <p><a href="/how-i-work">How I work →</a></p>
-    </section>
-
-    <EdgeCard />
-  </div>
+<div class="stack-lg">
+<section class="hero-split" aria-labelledby="hero-title">
+<div class="stack">
+<p class="eyebrow">Decisions first · Evidence over adjectives · Founder of Twinfra</p>
+<h1 id="hero-title">Architecture that turns decisions into <em class="editorial">lasting capability.</em></h1>
+<p class="role">Independent Enterprise Consultant</p>
+<p class="lede">Principal Solution Architect &amp; Technical Team Lead. TOGAF ADM and C4 connect hands-on modernisation with Spring Boot 3+, Jakarta EE 11, AWS, zero-trust security and sovereign cloud.</p>
+<p class="muted">Cairo, Egypt (Home) · Riyadh, Saudi Arabia (Independent Consultant) · Remote International</p>
+<div class="actions"><a class="btn primary" href="/services">Explore advisory &amp; sprints</a><a class="btn secondary" href="/cv">Read the executive CV</a></div>
+</div>
+<figure class="portrait-card">
+<img src="/assets/ahmed-mazen-portrait.png" alt="Ahmed Mazen wearing a formal suit" width="783" height="961" fetchpriority="high" />
+<figcaption><strong>Ahmed Mazen</strong><span class="small muted">Principal Solution Architect · Independent Consultant (Riyadh, KSA)</span></figcaption>
+</figure>
+</section>
+<section class="kpi-grid" aria-label="Career and engineering indicators">
+<div><strong>21+</strong><span>Years in Enterprise IT</span></div>
+<div><strong>&lt; 3 Yrs</strong><span>Accounting-to-Java Pivot</span><small>December 2001 role → August 2004 instruction</small></div>
+<div><strong>4</strong><span>Regional Markets</span><small>{profile.markets.join(' · ')}</small></div>
+<div><strong>9 / 0</strong><span>Twinfra Engineering Rigor</span><small>9 CI checks across 6 releases · 0 copyleft dependencies under the project policy</small></div>
+</section>
+<OriginChapters />
+<section id="credentials" class="strategy-banner stack" aria-labelledby="vault-title"><h2 id="vault-title">Official credentials &amp; experience letters</h2><p>Review technical mastery, leadership endorsements and cross-border delivery through sanitized documents and English summaries.</p><a href="/credentials" class="btn secondary">Open the credential vault</a></section>
+<FeaturedSystems />
+<section class="stack" aria-labelledby="advisory-title"><h2 id="advisory-title">Advisory &amp; focused sprints</h2><ServiceCatalog compact /></section>
+<DomainMatrix />
+<StrategyKit />
+</div>
 </Base>

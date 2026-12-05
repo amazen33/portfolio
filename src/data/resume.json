@@ -2,25 +2,55 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Ahmed Mazen",
-    "label": "Enterprise Solution Architect & Technical Team Lead",
     "email": "hello@amazen33.dev",
     "url": "https://amazen33.dev",
-    "summary": "Enterprise Solution Architect with 21+ years across banking, fintech, telecom, government, education, IoT and enterprise platforms. Combines Java/Jakarta EE and IBM WebSphere, IBM Db2, IBM MQ and FileNet expertise with Oracle Database, Amazon DynamoDB, J2EE/JSF modernisation, cloud and network architecture, microservices, ESB/API integration, event streaming, cybersecurity and resilience. Defines target-state architectures, roadmaps, standards and governance, translating business needs into scalable solutions. Guides cross-functional delivery from discovery and design through implementation, integration, release and operations.",
-    "location": { "city": "Cairo", "countryCode": "EG" },
+    "summary": "Independent Enterprise Consultant and Principal Solution Architect with 21+ years across banking, fintech, telecom, government, education, IoT and enterprise platforms. Leads application modernisation from IBM WebSphere and Java EE toward Java 21 LTS, Spring Boot 3+, Jakarta EE 10/11, Kubernetes, AWS and sovereign AI. Combines TOGAF ADM and C4 with hands-on engineering, integration, security governance and resilience.",
     "profiles": [
-      { "network": "LinkedIn", "username": "amazen33", "url": "https://www.linkedin.com/in/amazen33" },
-      { "network": "GitHub", "username": "amazen33", "url": "https://github.com/amazen33" }
+      {
+        "network": "LinkedIn",
+        "username": "amazen33",
+        "url": "https://www.linkedin.com/in/amazen33"
+      },
+      {
+        "network": "GitHub",
+        "username": "amazen33",
+        "url": "https://github.com/amazen33"
+      }
     ]
   },
   "strengths": [
-    { "name": "Enterprise and solution architecture", "detail": "TOGAF ADM, C4 L1–L3, target-state blueprints, technical roadmaps, architecture governance" },
-    { "name": "Application modernisation", "detail": "Java/Jakarta EE, J2EE, JSF, EJB, IBM WebSphere, IBM Db2, IBM MQ, FileNet, Spring Boot, React, Angular" },
-    { "name": "Cloud, platform and networking", "detail": "AWS, Azure, Alibaba Cloud, VPC, VPC Lattice, PrivateLink, NLB/ALB, WAF, Kubernetes" },
-    { "name": "Integration and distributed systems", "detail": "ESB, IBM MQ, REST/gRPC APIs, Kafka, CDC, microservices, CQRS, event-driven architecture" },
-    { "name": "Security and architecture controls", "detail": "Zero Trust, Istio mTLS, SPIFFE/SPIRE, OPA, Kyverno, OpenBao, IAM, PCI DSS" },
-    { "name": "Technical leadership and delivery", "detail": "Technical direction, Java technical lead (JTL) experience, SDLC governance, Agile/Scrum, Kanban, SAFe, CI/CD, stakeholder alignment" },
-    { "name": "Multi-domain platform engineering", "detail": "Banking, government, telecom, education, IoT, BPM and enterprise content systems" },
-    { "name": "Resilience and quality engineering", "detail": "HA/DR, SLOs, observability, performance engineering, fault handling, automated testing" }
+    {
+      "name": "Enterprise and solution architecture",
+      "detail": "TOGAF ADM, C4 L1–L3, target-state blueprints, technical roadmaps, architecture governance"
+    },
+    {
+      "name": "Application modernisation",
+      "detail": "Java/Jakarta EE, Enterprise Java, JSF, EJB, IBM WebSphere, IBM Db2, IBM MQ, FileNet, Spring Boot, React, Angular"
+    },
+    {
+      "name": "Cloud, platform and networking",
+      "detail": "AWS, Azure, Alibaba Cloud, VPC, VPC Lattice, PrivateLink, NLB/ALB, WAF, Kubernetes"
+    },
+    {
+      "name": "Integration and distributed systems",
+      "detail": "ESB, IBM MQ, REST/gRPC APIs, Kafka, CDC, microservices, CQRS, event-driven architecture"
+    },
+    {
+      "name": "Security and architecture controls",
+      "detail": "Zero Trust, Istio mTLS, SPIFFE/SPIRE, OPA, Kyverno, OpenBao, IAM, PCI DSS"
+    },
+    {
+      "name": "Technical leadership and delivery",
+      "detail": "Technical direction, Java technical lead (JTL) experience, SDLC governance, Agile/Scrum, Kanban, SAFe, CI/CD, stakeholder alignment"
+    },
+    {
+      "name": "Multi-domain platform engineering",
+      "detail": "Banking, government, telecom, education, IoT, BPM and enterprise content systems"
+    },
+    {
+      "name": "Resilience and quality engineering",
+      "detail": "HA/DR, SLOs, observability, performance engineering, fault handling, automated testing"
+    }
   ],
   "projects": [
     {
@@ -29,146 +59,158 @@
       "url": "https://chaos.amazen33.dev/"
     }
   ],
-  "work": [
-    {
-      "name": "Synechron",
-      "position": "Principal Solution Architect",
-      "summary": "Tahakom engagement · Enterprise Java, cloud, platform engineering, cybersecurity and AI",
-      "location": "Riyadh, KSA",
-      "startDate": "2026-11",
-      "highlights": [
-        "Lead end-to-end enterprise architecture across Java/Spring, microservices, APIs and modern web applications.",
-        "Define application, data, process and infrastructure designs using TOGAF and C4 (L2/L3), including AWS, networking and capacity planning.",
-        "Govern architecture, security and the SDLC, guide cross-functional delivery, and integrate AI/ML capabilities for analytics and automation."
-      ]
-    },
-    {
-      "name": "Independent consultant",
-      "position": "Principal Cloud & Enterprise Architect",
-      "summary": "Selected client: IoT platform modernisation, cloud networking, fintech integration and security · UAE and Iraq markets",
-      "location": "Remote",
-      "startDate": "2026-02",
-      "endDate": "2026-11",
-      "highlights": [
-        "Platform modernisation and cloud networking: modernised SpectroTank as AWS cloud-native microservices, defining service connectivity with VPC, VPC Lattice, PrivateLink, NLB/ALB and WAF, with Istio mTLS and SPIFFE/SPIRE workload identity.",
-        "Fintech billing and payment architecture: designed Stripe Billing and Payments API integrations for usage-based billing, pay-as-you-go pricing, automated payment processing and subscription lifecycle management across UAE and European markets.",
-        "Event-driven payment platforms: architected Kafka payment-streaming pipelines using MirrorMaker 2 and Schema Registry for transaction monitoring, fraud detection, anomaly identification and predictive risk scoring.",
-        "Enterprise architecture and security governance: applied TOGAF ADM, C4 and PCI DSS 4.0; defined cardholder data environment (CDE) boundaries, policy as code and secrets-management controls using OPA, Kyverno and OpenBao.",
-        "Delivery, resilience and observability: established GitOps and CI/CD with GitHub Actions, GitLab CI, Argo CD and Argo Rollouts, with SBOM and vulnerability assessment; designed multi-region disaster recovery, Kubernetes backup and observability using Velero and OpenTelemetry.",
-        "Frontend engineering: developed and integrated Angular and React web interfaces for platform workflows, connecting front-end components with cloud-native services and APIs."
-      ]
-    },
-    {
-      "name": "NTG Clarity",
-      "position": "Java Architect / Java Technical Lead",
-      "summary": "Telecom platforms and distributed systems",
-      "location": "KSA / Egypt",
-      "startDate": "2024-01",
-      "endDate": "2025-12",
-      "highlights": [
-        "Architected a distributed, multi-tier SNMP network-management and polling platform, defining telemetry collection and aggregation flows to support near-real-time fault detection across carrier networks.",
-        "Defined platform availability, scalability and business-continuity standards for services processing millions of network transactions per day, including service-level objectives and resilience requirements."
-      ]
-    },
-    {
-      "name": "NTG Clarity",
-      "position": "Java Architect",
-      "summary": "IoT Squared engagement · Enterprise IoT and RTLS platforms",
-      "location": "Riyadh, KSA",
-      "startDate": "2022-12",
-      "endDate": "2023-12",
-      "highlights": [
-        "Architected multi-tenant IoT and real-time location system (RTLS) platforms for Saudi government entities, including SADIA, using ThingsBoard, Spring Boot and Cassandra, with real-time Spark and PostgreSQL analytics.",
-        "Led API governance, edge security and full-stack development using Apache APISIX, Alibaba Cloud, React and Node.js to deliver scalable IoT analytics dashboards."
-      ]
-    },
-    {
-      "name": "Independent consultant (selected client: IT-Blocks)",
-      "position": "Java Enterprise Application Modernisation",
-      "summary": "Education-sector J2EE/JSF modernisation and IBM enterprise platforms",
-      "location": "Cairo, Egypt",
-      "startDate": "2020-06",
-      "endDate": "2021-12",
-      "highlights": [
-        "Education platform modernisation: modernised a legacy J2EE/JSF educational system, working hands-on with IBM WebSphere Application Server, IBM Db2 and IBM MQ alongside its server-side presentation and Java application layers.",
-        "Enterprise application modernisation: focused on maintainability and incremental evolution of the existing platform while preserving established application behaviour and business workflows."
-      ]
-    },
-    {
-      "name": "Raqmiyat",
-      "position": "Senior Technical Consultant",
-      "summary": "ELM engagement · Government integration and national digital services",
-      "location": "Riyadh, KSA",
-      "startDate": "2013-11",
-      "endDate": "2018-08",
-      "highlights": [
-        "Government integration gateways: engineered gateways for Jawazat (General Directorate of Passports) and Mooroor (General Directorate of Traffic; TAMM, Bashir), supporting border-control and travel-authorisation processes, visa services, Saher automated traffic monitoring, vehicle registration and licensing.",
-        "Designed backend services and Enterprise Service Bus (ESB) workflows for Muqeem and residency-related digital services, supporting visa, Iqama and workforce-management transactions.",
-        "Developed mission-critical enterprise integration services connecting national databases through the National Information Center (NIC), enabling secure identity verification and high-concurrency data exchange across government entities.",
-        "Full-stack delivery and ways of working: contributed to government application interfaces using Angular and Java/Spring services, collaborating with cross-functional teams through Agile/Scrum practices."
-      ]
-    }
-  ],
-  "earlier": [
-    {
-      "name": "SiliconExpert",
-      "position": "Senior Technical Engineer",
-      "period": "Jul 2011 – Sep 2013",
-      "location": "Cairo, Egypt",
-      "summary": "Java backend solutions for electronic-component data validation, business rules and BOM analysis."
-    },
-    {
-      "name": "Informatique-eg",
-      "position": "Senior Java & IBM WebSphere Consultant",
-      "period": "Apr 2008 – May 2011",
-      "location": "Doha, Qatar",
-      "summary": "A BPM/MVC and IBM FileNet-based application platform on Oracle ADF for the Qatar Ministry of Defense."
-    },
-    {
-      "name": "Beshara Group",
-      "position": "Senior J2EE Consultant",
-      "period": "Feb 2007 – Mar 2008",
-      "location": "Sharq, Kuwait",
-      "summary": "An Oracle-based enterprise BPM solution (Oracle ADF, Oracle Database, Java/J2EE) for Kuwait's Ministry of Social Affairs: application components, business workflows and data-access integration."
-    },
-    {
-      "name": "Intercom Enterprise",
-      "position": "Senior J2EE Developer",
-      "period": "Apr 2006 – Jan 2007",
-      "location": "Cairo, Egypt",
-      "summary": "ISO 8583 banking middleware and internal transaction-monitoring tools, using IBM MQ for asynchronous message queuing and payment-message processing."
-    },
-    {
-      "name": "GATES",
-      "position": "J2EE Developer & IBM WebSphere Instructor",
-      "period": "Aug 2004 – Oct 2005",
-      "location": "Cairo, Egypt",
-      "summary": "J2EE development and IBM WebSphere technical training."
-    },
-    {
-      "name": "EZZ Trade",
-      "position": "Accountant",
-      "period": "Dec 2001 – Dec 2003",
-      "location": "Cairo, Egypt",
-      "summary": "Financial reporting and reconciliations: a foundation in commerce and accounting."
-    }
-  ],
-  "education": [
-    { "institution": "Cairo University, Egypt", "studyType": "Bachelor of Commerce", "area": "Accounting" }
-  ],
   "certificates": [
-    { "name": "Sun Certified Programmer for Java (SCJP)" },
-    { "name": "Sun Certified Web Component Developer (SCWCD)" }
+    {
+      "name": "Sun Certified Web Component Developer (SCWCD)"
+    }
   ],
-  "frameworks": ["TOGAF ADM", "C4 (L1–L3)", "PCI DSS 4.0", "Agile/Scrum", "Kanban", "SAFe"],
+  "frameworks": [
+    "TOGAF ADM",
+    "C4 (L1–L3)",
+    "PCI DSS 4.0",
+    "Agile/Scrum",
+    "Kanban",
+    "SAFe"
+  ],
   "skills": [
-    { "name": "Enterprise architecture and governance", "keywords": ["TOGAF ADM", "C4 L1–L3", "Architecture standards", "Technical roadmaps", "Design reviews", "Agile/Scrum, Kanban and SAFe"] },
-    { "name": "Banking and payment integration", "keywords": ["ISO 8583 banking middleware", "Stripe Billing / Payments APIs", "Payment processing", "PCI DSS 4.0"] },
-    { "name": "Application modernisation and Java", "keywords": ["Java / Jakarta EE", "J2EE, JSF, EJB", "Spring Framework / Boot / Cloud", "IBM WebSphere Application Server", "IBM FileNet P8", "Oracle Database", "React", "Angular", "Microservices"] },
-    { "name": "Cloud, platform and networking", "keywords": ["AWS (EKS, VPC, VPC Lattice, PrivateLink, NLB/ALB, WAF, S3, Route 53, CloudWatch)", "Azure", "Kubernetes", "Docker", "Helm", "Ansible", "Terraform"] },
-    { "name": "Integration and event streaming", "keywords": ["ESB", "IBM MQ", "REST / gRPC / GraphQL APIs", "Apache Kafka", "MirrorMaker 2", "Debezium CDC", "RabbitMQ", "Apache Flink", "Spark"] },
-    { "name": "Security and DevSecOps", "keywords": ["Zero Trust", "Istio mTLS", "SPIFFE/SPIRE", "OPA", "Kyverno", "OpenBao", "IAM", "GitOps", "CI/CD", "SBOM and vulnerability assessment"] },
-    { "name": "Data, workflow and AI", "keywords": ["Oracle Database", "IBM Db2", "Amazon DynamoDB", "Amazon S3", "PostgreSQL", "MongoDB", "Cassandra", "BPM", "Saga and Camunda (familiarity)", "LLM integration", "RAG", "AI security"] },
-    { "name": "Resilience and performance", "keywords": ["High availability", "Disaster recovery", "SLOs", "Observability", "Distributed fault handling", "Automated quality controls"] }
+    {
+      "name": "Enterprise architecture and governance",
+      "keywords": [
+        "TOGAF ADM",
+        "C4 L1–L3",
+        "Architecture standards",
+        "Technical roadmaps",
+        "Design reviews",
+        "Agile/Scrum, Kanban and SAFe"
+      ]
+    },
+    {
+      "name": "Banking and payment integration",
+      "keywords": [
+        "ISO 8583 banking middleware",
+        "Stripe Billing / Payments APIs",
+        "Payment processing",
+        "PCI DSS 4.0"
+      ]
+    },
+    {
+      "name": "Application modernisation and Java",
+      "keywords": [
+        "Java / Jakarta EE",
+        "Enterprise Java, JSF, EJB",
+        "Spring Framework / Boot / Cloud",
+        "IBM WebSphere Application Server",
+        "IBM FileNet P8",
+        "Oracle Database",
+        "React",
+        "Angular",
+        "Microservices"
+      ]
+    },
+    {
+      "name": "Cloud, platform and networking",
+      "keywords": [
+        "AWS (EKS, VPC, VPC Lattice, PrivateLink, NLB/ALB, WAF, S3, Route 53, CloudWatch)",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "Ansible",
+        "Terraform"
+      ]
+    },
+    {
+      "name": "Integration and event streaming",
+      "keywords": [
+        "ESB",
+        "IBM MQ",
+        "REST / gRPC / GraphQL APIs",
+        "Apache Kafka",
+        "MirrorMaker 2",
+        "Debezium CDC",
+        "RabbitMQ",
+        "Apache Flink",
+        "Spark"
+      ]
+    },
+    {
+      "name": "Security and DevSecOps",
+      "keywords": [
+        "Zero Trust",
+        "Istio mTLS",
+        "SPIFFE/SPIRE",
+        "OPA",
+        "Kyverno",
+        "OpenBao",
+        "IAM",
+        "GitOps",
+        "CI/CD",
+        "SBOM and vulnerability assessment"
+      ]
+    },
+    {
+      "name": "Data, workflow and AI",
+      "keywords": [
+        "Oracle Database",
+        "IBM Db2",
+        "Amazon DynamoDB",
+        "Amazon S3",
+        "PostgreSQL",
+        "MongoDB",
+        "Cassandra",
+        "BPM",
+        "Saga and Camunda (familiarity)",
+        "LLM integration",
+        "RAG",
+        "AI security"
+      ]
+    },
+    {
+      "name": "Resilience and performance",
+      "keywords": [
+        "High availability",
+        "Disaster recovery",
+        "SLOs",
+        "Observability",
+        "Distributed fault handling",
+        "Automated quality controls"
+      ]
+    },
+    {
+      "name": "Applied AI and model integration",
+      "keywords": [
+        "TensorFlow",
+        "Spring AI",
+        "LLM integration",
+        "RAG",
+        "AI security"
+      ]
+    },
+    {
+      "name": "Workflow and distributed data",
+      "keywords": [
+        "Apache Ignite",
+        "CQRS read models",
+        "Camunda",
+        "Flowable (BPMN/workflow)",
+        "Apache Airflow (data pipelines)",
+        "MySQL"
+      ]
+    },
+    {
+      "name": "Modern engineering stack",
+      "keywords": [
+        "Java 21 LTS",
+        "Spring Boot 3+",
+        "Jakarta EE 10/11 (jakarta.*)",
+        "Quarkus",
+        "Python",
+        "Rust",
+        "Go",
+        "TypeScript",
+        "Django",
+        "FastAPI"
+      ]
+    }
   ]
 }

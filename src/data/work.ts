@@ -7,7 +7,7 @@ export const work = [
     summary:
       'Your AWS twin, on your own infrastructure. The AWS CLI, SDKs and CloudFormation run on your own hardware and switch to AWS by changing one profile.',
     status: { label: 'Development environment running · AWS API layer next', tone: 'live' },
-    repo: { label: 'github.com/amazen33/vCloud (being renamed to twinfra)', href: 'https://github.com/amazen33/vCloud' }
+    repo: { label: 'github.com/amazen33/twinfra', href: 'https://github.com/amazen33/twinfra' }
   },
   {
     slug: 'streaming-rag',
@@ -25,6 +25,6 @@ export const work = [
     summary:
       'An enterprise IoT platform on Spring Boot, with ThingsBoard CE behind a replaceable boundary and a Migration Manager that brings existing ThingsBoard rule chains and data across.',
     status: { label: 'Implemented and tested locally', tone: 'plan' },
-    repo: { label: 'github.com/amazen33/IOT-EE', href: 'https://github.com/amazen33/IOT-EE' }
+    repo: { label: 'github.com/amazen33/IOT-EE', href: 'https://github.com/amazen33/EdgePulse' }
   }
 ] as const;

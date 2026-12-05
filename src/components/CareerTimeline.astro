@@ -1,0 +1,67 @@
+---
+import FilterPanel from './FilterPanel.astro';
+import { career, originStory, type CareerRecord } from '../data/career';
+import { credentials } from '../data/credentials';
+import { formatCareerDate } from '../data/resume';
+
+const countries = (record: CareerRecord) => {
+  if (record.location.includes('KSA / Egypt')) return ['Saudi Arabia', 'Egypt'];
+  if (record.location.includes('KSA')) return ['Saudi Arabia'];
+  if (record.location.includes('Qatar')) return ['Qatar'];
+  if (record.location.includes('Kuwait')) return ['Kuwait'];
+  return record.location === 'Remote' ? ['Remote'] : ['Egypt'];
+};
+const era = (date: string) => {
+  const year = Number(date.slice(0,4));
+  if (year >= 2026) return '2026 · Now';
+  if (year >= 2022) return '2022–2025';
+  if (year >= 2013) return '2013–2021';
+  if (year > 2007) return '2007–2013';
+  return '2001–2007 · Origin';
+};
+const geography = (markets: string[]) => [
+  ...(markets.includes('Egypt') ? ['Egypt (Home Base)'] : []),
+  ...(markets.includes('Remote') ? ['Remote International'] : []),
+  ...(markets.some(market => ['Saudi Arabia', 'Kuwait', 'Qatar'].includes(market)) ? ['Beyond Egypt (GCC & Regional)'] : []),
+];
+const foundations = credentials.filter(record => record.kind !== 'employment-endorsement');
+const entries = [
+  ...foundations.map(record => ({
+    id: record.id, date: record.awarded, title: record.title, organization: record.issuer,
+    summary: record.summary, period: formatCareerDate(record.awarded), countries: ['Egypt'],
+    evidence: [{ id: record.id, label: record.evidenceStatus }],
+  })),
+  ...career.map((record: CareerRecord) => ({
+    id: record.id, date: record.startDate, title: record.position, organization: record.name,
+    summary: [record.summary, record.dateNote].filter(Boolean).join(' '),
+    period: `${formatCareerDate(record.startDate)} – ${record.endDate ? formatCareerDate(record.endDate) : 'present'}`,
+    countries: countries(record),
+    evidence: credentials.filter(item => 'careerId' in item && item.careerId === record.id)
+      .map(item => ({ id: item.id, label: item.evidenceStatus })),
+  })),
+].sort((a, b) => a.date.localeCompare(b.date));
+---
+<section id="career" class="stack" aria-labelledby="career-heading">
+  <h2 id="career-heading">Experience Explorer</h2>
+  <p class="prose">{originStory.summary}</p>
+  <p class="small muted prose">{originStory.timingNote}</p>
+  <FilterPanel id="career" label="Filter career timeline" filters={[
+    { key: 'era', label: 'Era', options: ['2026 · Now', '2022–2025', '2013–2021', '2007–2013', '2001–2007 · Origin'] },
+    { key: 'geography', label: 'Geography', allLabel: 'All Markets', options: ['Beyond Egypt (GCC & Regional)', 'Egypt (Home Base)', 'Remote International'] },
+    { key: 'country', label: 'Country', options: [...new Set(entries.flatMap(entry => entry.countries))].sort() },
+  ]}>
+    <ol class="career-timeline">
+      {entries.map(entry => (
+        <li id={`career-${entry.id}`} data-filter-values={JSON.stringify({ era: [era(entry.date)], country: entry.countries, geography: geography(entry.countries) })}>
+          <article class="card stack">
+            <p class="small muted">{entry.period} · {entry.countries.join(' / ')}</p>
+            <h3>{entry.title}</h3>
+            <p class="org">{entry.organization}</p>
+            <p>{entry.summary}</p>
+            {entry.evidence.map(item => <p class="small"><a href={`/credentials#${item.id}`}>{item.label}</a></p>)}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </FilterPanel>
+</section>

@@ -9,6 +9,12 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ### Changed
 
+- Upgrade the portfolio to four coordinated navy palettes, an editorial portrait hero, a sanitized credential vault, six architecture explorers, and a synchronized GitHub profile export. Align the public content with the updated CV and four regional markets.
+
+- Add accessible career filters, domain and technology exploration, credential summary dialogs, and consulting and credential pages with readable script-free content.
+
+- Introduce typed consulting offerings and centralized documentary credential and career records. Align primary positioning and remove the public portrait.
+
 - Expand the PSAF proposal to v0.3 with agentic AI and financial decision controls, a post-quantum migration profile, and a ChaosAI lifecycle and evidence assessment.
 
 ## [1.1.0] - 2026-12-01
@@ -81,8 +87,7 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 ### Changed
 
 - Content aligned to the Enterprise Solution Architect CV (24 Nov 2026), now the source of truth:
-  title "Enterprise Solution Architect & Technical Team Lead", 21+ years; Synechron on the Tahakom
-  engagement (Riyadh); the independent consulting role (Feb–Nov 2026, UAE and Iraq markets); NTG Clarity
+  title "Enterprise Solution Architect & Technical Team Lead", 21+ years; independent principal architecture in Riyadh and Remote International; NTG Clarity
   split into its telecom role (2024–2025) and the IoT Squared engagement (2022–2023); the IT-Blocks
   and Raqmiyat/ELM entries with the CV's dates; earlier career with month-level dates; skills regrouped
   as the CV's "Core technology and methods".
