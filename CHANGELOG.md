@@ -102,4 +102,3 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 [Unreleased]: https://github.com/amazen33/portfolio/compare/v1.0.1...HEAD
 [1.0.1]: https://github.com/amazen33/portfolio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/amazen33/portfolio/releases/tag/v1.0.0
-
