@@ -7,9 +7,11 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
 ### Changed
 
-- Set the next release base to 2.1.1 after the PSAF v0.4 release in site 2.1.0.
+- Display only the arrow on the home navigation button while preserving its accessible Back to home label and tooltip.
 
 ## [2.1.0] - 2026-12-06
 
