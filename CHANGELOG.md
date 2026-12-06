@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.1.1 after the PSAF v0.4 release in site 2.1.0.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added
