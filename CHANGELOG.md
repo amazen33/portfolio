@@ -7,6 +7,12 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
+### Changed
+
+- Display only the arrow on the home navigation button while preserving its accessible Back to home label and tooltip.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added

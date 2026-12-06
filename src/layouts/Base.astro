@@ -88,7 +88,7 @@ const articleLd = article && {
       </div>
     </header>
     <main id="main" class="wrap">
-      {path !== '/' && <a class="back-home no-print" href="/"><span aria-hidden="true">←</span> Back to home</a>}
+      {path !== '/' && <a class="back-home no-print" href="/" aria-label="Back to home" title="Back to home"><span aria-hidden="true">←</span></a>}
       <slot />
     </main>
     <footer class="site-footer">
