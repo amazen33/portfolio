@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.1.2 after the arrow-only navigation patch in 2.1.1.
+
 ## [2.1.1] - 2026-12-06
 
 ### Changed
