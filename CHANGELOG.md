@@ -16,6 +16,7 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 ### Changed
 
 - Display only the arrow on the home navigation button while preserving its accessible Back to home label and tooltip.
+- Order the career timeline and CV experience newest first while retaining the existing era, geography and country filters.
 
 ## [2.1.0] - 2026-12-06
 
