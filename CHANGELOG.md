@@ -7,6 +7,16 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-06
+
+### Added
+
+- PSAF v0.4 cryptographic agility and post-quantum assurance profile: seven-capability mapping, explicit control acceptance/evidence, two independent confidential-AI protection flows, five proposed cryptographic resilience scenarios and a future hybrid TLS experiment contract.
+
+### Changed
+
+- Update the PSAF metadata, GitHub README references, standards links and dated ChaosAI catalog assessment; preserve the distinction between proposals, modeled scenarios and measured results.
+
 ## [2.0.2] - 2026-12-05
 
 ### Changed
