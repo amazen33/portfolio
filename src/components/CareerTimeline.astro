@@ -39,7 +39,7 @@ const entries = [
     evidence: credentials.filter(item => 'careerId' in item && item.careerId === record.id)
       .map(item => ({ id: item.id, label: item.evidenceStatus })),
   })),
-].sort((a, b) => a.date.localeCompare(b.date));
+].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <section id="career" class="stack" aria-labelledby="career-heading">
   <h2 id="career-heading">Experience Explorer</h2>
