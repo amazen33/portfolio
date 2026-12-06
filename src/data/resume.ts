@@ -3,7 +3,7 @@ import { career, type CareerRecord } from './career';
 import { credentials } from './credentials';
 import { consultantPositioning } from './services';
 
-const records: readonly CareerRecord[] = career;
+const records: readonly CareerRecord[] = [...career].sort((a, b) => b.startDate.localeCompare(a.startDate));
 export const formatCareerDate = (value: string) => {
   const [year, month, day] = value.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, day ?? 1)).toLocaleDateString('en-GB', {
