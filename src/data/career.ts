@@ -20,9 +20,9 @@ export const career = [
     "id": "independent-riyadh",
     "section": "work",
     "name": "Independent Consultant",
-    "position": "Principal Solution Architect · Independent Consultant",
+    "position": "Principal Solution Architect · Remote advisory",
     "summary": "Independent architecture advisory · Java 21, cloud, platform engineering, cybersecurity and applied AI",
-    "location": "Riyadh, KSA",
+    "location": "Remote",
     "startDate": "2026-11",
     "highlights": [
       "Lead end-to-end enterprise architecture across Java/Spring, microservices, APIs and modern web applications.",
