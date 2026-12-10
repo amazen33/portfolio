@@ -18,8 +18,9 @@ interface Props {
 const { title, description, article } = Astro.props;
 const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.title}`;
 const pageDescription = description ?? `${profile.roleLine}. ${profile.tagline}`;
-const canonical = new URL(Astro.url.pathname, profile.site).toString();
 const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const canonical = new URL(path, profile.site).toString();
+const socialImage = new URL('/assets/social-card.png', profile.site).toString();
 
 const personLd = {
   '@context': 'https://schema.org',
@@ -63,13 +64,20 @@ const articleLd = article && {
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={profile.name} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ahmed Mazen — enterprise architecture, engineering and assurance" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
     {articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="workspace-bar no-print"><div class="wrap workspace-inner"><span>Principal Solution Architect &amp; Technical Team Lead · Cairo, Egypt (Home) · Remote advisory (Current)</span><ExecutiveCV /><PaletteSwitch /></div></div>
+    <div class="workspace-bar no-print"><div class="wrap workspace-inner"><span>Principal Solution Architect &amp; Technical Team Lead · {profile.homeBase} (Home) · {profile.currentPractice} (Current)</span><ExecutiveCV /><PaletteSwitch /></div></div>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${profile.name}, home`}>
@@ -93,7 +101,7 @@ const articleLd = article && {
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© 2026 {profile.name} · {profile.experience} years in enterprise IT &amp; architecture</span>
+        <span>© 2026 {profile.name} · {profile.experienceLabel}</span>
         <div class="footer-end">
           <nav aria-label="Elsewhere">
             <a href="/writing">Architecture writing</a>

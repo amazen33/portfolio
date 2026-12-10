@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseStudyDetail from '../../components/CaseStudyDetail.astro';
+import type { CaseStudy } from '../../data/caseStudies';
+import { additionalCaseStudies } from '../../data/caseStudyRoutes';
+interface Props { item: CaseStudy; }
+export function getStaticPaths() { return additionalCaseStudies.map(item => ({ params:{slug:item.id}, props:{item} })); }
+const { item } = Astro.props as Props;
+---
+<Base title={`${item.title} — architecture case study`} description={item.summary} article={{headline:item.title,published:'2026-12-10'}}>
+  <article class="stack-lg">
+    <header class="stack"><p class="eyebrow">{item.evidenceCategory === 'enterprise' ? 'Enterprise delivery narrative' : 'Engineering project'} · Architecture case study</p><h1>{item.title}</h1><p class="lede">{item.summary}</p><p class="note">{item.status}</p></header>
+    <CaseStudyDetail item={item} />
+    <footer class="article-foot actions"><a href="/work">All architecture case studies →</a>{item.repoUrl && <a href={item.repoUrl}>Source repository →</a>}{item.liveUrl && <a href={item.liveUrl}>Open live reference →</a>}</footer>
+  </article>
+</Base>

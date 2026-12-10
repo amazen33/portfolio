@@ -7,9 +7,18 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-10
+
+### Added
+
+- Permanent static URLs for the seven remaining case studies, direct catalogue links, sitemap coverage and a locally authored social-preview image.
+- Repeatable TypeScript, lint, content and generated-site checks in pull-request and release workflows; hash-locked sanitized credential assets.
+
 ### Changed
 
-- Set the next release base to 2.3.1 after the portfolio-v2 content and design migration in 2.3.0.
+- Replace public website-strategy material with Architecture Practice & Technical Governance; retain Cairo-based Remote advisory and keep the selected client unnamed.
+- Centralize experience wording, clarify the Prepare email workflow, strengthen native dialog focus and scroll locking, and normalize canonical URLs.
+- Reconcile the second portfolio-v2 review against the deployed Astro site while preserving explicit project-maturity and evidence limits.
 
 ## [2.3.0] - 2026-12-10
 

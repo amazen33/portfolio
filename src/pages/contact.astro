@@ -17,7 +17,8 @@ import { profile } from '../data/profile';
     <div class="grid-3">
       <div class="card">
         <p class="eyebrow">Email</p>
-        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <p><a class="btn primary" href={`mailto:${profile.email}?subject=Architecture%20engagement`}>Prepare email</a></p>
+        <p class="small">This opens your email application. Nothing is submitted to this website; you review and send the message from your mail client.</p>
         <p class="small muted">The address itself, if your mail app doesn't open: <code>{profile.email}</code></p>
       </div>
       <div class="card">

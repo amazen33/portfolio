@@ -1,19 +1,24 @@
+---
+import { profile } from '../data/profile';
+---
 <a href="/cv" class="btn secondary" data-executive-open>Executive CV</a>
 <dialog id="executive-cv" aria-labelledby="executive-title">
   <form method="dialog"><button class="btn secondary">Close CV</button></form>
   <div class="stack">
     <h2 id="executive-title">Ahmed Mazen · Executive CV</h2>
     <p>Principal Solution Architect &amp; Technical Team Lead · Independent Consultant.</p>
-    <p>21+ years across enterprise architecture, application modernisation, sovereign cloud, security governance and applied AI.</p>
+    <p>{profile.experienceLabel}, including application modernisation, sovereign cloud, security governance and applied AI.</p>
     <ul><li>TOGAF ADM, C4 and architecture decision records</li><li>Java 21 LTS, Spring Boot 3+, Jakarta EE 11, AWS and Kubernetes</li><li>TensorFlow, Spring AI, RAG, workflow and distributed data integration</li></ul>
     <a class="btn primary" href="/cv">Read, print or save the full CV</a>
   </div>
 </dialog>
 <script>
+  import { containDialogFocus } from '../scripts/dialog';
   const opener = document.querySelector<HTMLAnchorElement>('[data-executive-open]');
   const dialog = document.querySelector<HTMLDialogElement>('#executive-cv');
   if (opener && dialog && typeof dialog.showModal === 'function') {
-    opener.addEventListener('click', event => { event.preventDefault(); dialog.showModal(); });
+    containDialogFocus(dialog);
+    opener.addEventListener('click', event => { event.preventDefault(); dialog.showModal(); dialog.querySelector<HTMLButtonElement>('button')?.focus(); });
     dialog.addEventListener('close', () => opener.focus());
   }
 </script>

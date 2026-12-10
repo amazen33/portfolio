@@ -8,7 +8,7 @@ export const architectureNotes = [
     "readTime": "1 min read",
     "publishedLabel": "Architecture note · 10 December 2026",
     "title": "Strangling Legacy WebSphere & JSF Monoliths into Spring Boot 3 & Jakarta EE 11",
-    "excerpt": "Lessons from 21+ years moving enterprise education, banking, and government systems off tightly coupled legacy containers without risky big-bang rewrites.",
+    "excerpt": "Lessons from moving enterprise education, banking, and government systems off tightly coupled legacy containers without risky big-bang rewrites.",
     "keyTakeaways": [
       "Keep domain invariants and database transactions boring and intact while slicing external channels behind an API gateway or anti-corruption layer.",
       "Migrate javax.* namespaces cleanly toward jakarta.* (Jakarta EE 10/11) or cloud-native Spring Boot 3+ Virtual Threads based on team operational maturity.",
