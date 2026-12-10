@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.3.1 after the portfolio-v2 content and design migration in 2.3.0.
+
 ## [2.3.0] - 2026-12-10
 
 ### Changed
