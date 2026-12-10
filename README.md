@@ -32,13 +32,15 @@ No deploy token is stored in this repository.
 - `src/data/career.ts` and `credentials.ts`: career dates, source distinctions and public evidence summaries.
 - `src/data/resume.ts`: CV view assembled from those records and the remaining strengths and skills in `resume.json`.
 - `src/data/services.ts`: advisory and sprint scope, proposed duration and acceptance criteria.
-- `src/data/featuredSystems.ts` and `githubReadme.ts`: architecture cards and the palette-aware profile export.
+- `src/data/caseStudies.ts` and `architectureNotes.ts`: the portfolio-v2 case-study and writing migration, with explicit maturity and evidence limits.
 - `public/credentials/sanitized/`: flattened public document extracts. Original documents and confidential agreements remain outside Git.
 - `public/assets/ahmed-mazen-portrait.png`: the owner-supplied portrait. The updated CV contained no embedded image.
-- `src/data/work.ts` and `src/pages/work/*`: case studies. Every claim traces to a public repository.
+- `src/data/work.ts` and `src/pages/work/*`: public project references and enterprise delivery narratives. Career evidence and public project validation are distinguished explicitly.
 - `src/data/writing.ts` and `src/pages/writing/*`: technical articles, such as the Product Security Architecture Framework (PSAF).
 
-The default palette is Midnight Navy and Burnished Gold. Palette choices persist locally. Fontsource serves Plus Jakarta Sans, Playfair Display and JetBrains Mono from the build.
+The default palette is Midnight Navy and Burnished Gold, with a warm-ivory Light Navy alternative. Palette choices persist locally. Fontsource serves Plus Jakarta Sans, Playfair Display and JetBrains Mono from the build.
+
+The current content/design migration follows owner-supplied [portfolio-v2 commit b7dba96](https://github.com/amazen33/portfolio-v2/commit/b7dba964876e9911808ce6bc48bf557ca1f240a1): ten categorized case studies, five architecture notes alongside the canonical PSAF article, a static five-pillar strip, two palettes and removal of the README generator. Existing Astro routes, CV-first navigation, Remote advisory positioning, sanitized evidence and PSAF v0.5 remain authoritative. No raw credential assets, AI Studio secret configuration or unsupported measured-results claims are imported.
 
 Credential downloads are redacted and cropped extracts. They preserve original historical lettering while public role descriptions emphasize current application modernisation practice. English summaries accompany the Arabic employment letters. Conflicting certificate and CV dates are retained as notes.
 

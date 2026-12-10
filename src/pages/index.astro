@@ -1,20 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import OriginChapters from '../components/OriginChapters.astro';
-import FeaturedSystems from '../components/FeaturedSystems.astro';
+import CaseStudyCatalog from '../components/CaseStudyCatalog.astro';
+import ArchitectureWriting from '../components/ArchitectureWriting.astro';
 import StrategyKit from '../components/StrategyKit.astro';
 import ServiceCatalog from '../components/ServiceCatalog.astro';
 import DomainMatrix from '../components/DomainMatrix.astro';
-import { profile } from '../data/profile';
 ---
 <Base>
 <div class="stack-lg">
 <section class="hero-split" aria-labelledby="hero-title">
 <div class="stack">
 <p class="eyebrow">Decisions first · Evidence over adjectives · Founder of Twinfra</p>
-<h1 id="hero-title">Architecture that turns decisions into <em class="editorial">lasting capability.</em></h1>
+<h1 id="hero-title">Architecting mission-critical <em class="editorial">cloud &amp; national</em> platforms that hold up in production.</h1>
 <p class="role">Independent Enterprise Consultant</p>
-<p class="lede">Principal Solution Architect &amp; Technical Team Lead. TOGAF ADM and C4 connect hands-on modernisation with Spring Boot 3+, Jakarta EE 11, AWS, zero-trust security and sovereign cloud.</p>
+<p class="lede">I define target-state architectures, roadmaps, governance standards and zero-trust boundaries, guiding delivery from discovery to operations across national gateways, GCC telecoms, banking, fintech and sovereign cloud.</p>
+<p class="muted">TOGAF ADM and C4 connect architecture decisions with hands-on engineering in Java, Spring Boot, Jakarta EE, Python, TypeScript and Rust. I write the decisions down, and I still read and ship the code.</p>
 <p class="muted">Cairo, Egypt (Home) · Remote advisory · International</p>
 <div class="actions"><a class="btn primary" href="/services">Explore advisory &amp; sprints</a><a class="btn secondary" href="/cv">Read the executive CV</a></div>
 </div>
@@ -23,15 +23,10 @@ import { profile } from '../data/profile';
 <figcaption><strong>Ahmed Mazen</strong><span class="small muted">Principal Solution Architect · Remote advisory</span></figcaption>
 </figure>
 </section>
-<section class="kpi-grid" aria-label="Career and engineering indicators">
-<div><strong>21+</strong><span>Years in Enterprise IT</span></div>
-<div><strong>&lt; 3 Yrs</strong><span>Accounting-to-Java Pivot</span><small>December 2001 role → August 2004 instruction</small></div>
-<div><strong>4</strong><span>Regional Markets</span><small>{profile.markets.join(' · ')}</small></div>
-<div><strong>9 / 0</strong><span>Twinfra Engineering Rigor</span><small>9 CI checks across 6 releases · 0 copyleft dependencies under the project policy</small></div>
-</section>
-<OriginChapters />
+<section class="architecture-pillars" aria-label="Five intersecting architecture disciplines">{['Java 21 & IBM Enterprise', 'Cloud & Sovereign Hybrid', 'Distributed Systems', 'Streaming AI & RAG', 'Zero-Trust & Security'].map((pillar,index)=><p><span class="eyebrow">0{index+1}</span>{pillar}</p>)}</section>
 <section id="credentials" class="strategy-banner stack" aria-labelledby="vault-title"><h2 id="vault-title">Official credentials &amp; experience letters</h2><p>Review technical mastery, leadership endorsements and cross-border delivery through sanitized documents and English summaries.</p><a href="/credentials" class="btn secondary">Open the credential vault</a></section>
-<FeaturedSystems />
+<CaseStudyCatalog />
+<ArchitectureWriting />
 <section class="stack" aria-labelledby="advisory-title"><h2 id="advisory-title">Advisory &amp; focused sprints</h2><ServiceCatalog compact /></section>
 <DomainMatrix />
 <StrategyKit />

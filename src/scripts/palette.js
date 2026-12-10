@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   var palette = 'gold';
-  try { var saved = localStorage.getItem('portfolio-palette'); if (['gold','sky','emerald','ivory'].includes(saved)) palette = saved; } catch (error) {}
+  try { var saved = localStorage.getItem('portfolio-palette'); if (saved === 'ivory' || saved === 'light-navy') palette = 'ivory'; } catch (error) {}
   function apply(value) {
     root.dataset.accent = value;
     root.dataset.theme = value === 'ivory' ? 'light' : 'dark';

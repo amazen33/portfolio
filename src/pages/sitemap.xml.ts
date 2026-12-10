@@ -1,7 +1,8 @@
 // Static sitemap generated at build time.
 import { profile } from '../data/profile';
+import { architectureNotes } from '../data/architectureNotes';
 
-const paths = ['/', '/services', '/credentials', '/work', '/work/twinfra', '/work/streaming-rag', '/work/iot-ee', '/writing', '/writing/psaf', '/cv', '/how-i-work', '/about', '/contact'];
+const paths = ['/', '/services', '/credentials', '/work', '/work/twinfra', '/work/streaming-rag', '/work/iot-ee', '/writing', '/writing/psaf', '/cv', '/how-i-work', '/about', '/contact', ...architectureNotes.map(note => `/writing/${note.id}`)];
 
 export function GET(): Response {
   const urls = paths.map((p) => `  <url><loc>${new URL(p, profile.site).toString()}</loc></url>`).join('\n');
