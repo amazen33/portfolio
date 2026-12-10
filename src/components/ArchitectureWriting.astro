@@ -1,0 +1,16 @@
+---
+import FilterPanel from './FilterPanel.astro';
+import { architectureNotes } from '../data/architectureNotes';
+import { writing } from '../data/writing';
+const psaf = writing[0];
+const topics = [...new Set(['Security', ...architectureNotes.map(note => note.topic)])];
+---
+<section id="writing" class="stack" aria-labelledby="architecture-writing-title">
+  <div class="section-head"><p class="eyebrow">Writing &amp; architectural knowledge</p><h2 id="architecture-writing-title">Architecture notes, ADRs &amp; <em class="editorial">field essays</em></h2><p class="prose">Reasoning behind enterprise integration, Java modernisation, streaming AI and security boundaries. Architecture guidance is distinct from measured project outcomes.</p></div>
+  <FilterPanel id="writing" label="Filter architecture writing by topic" filters={[{key:'topic', label:'Topic', options:topics}]}>
+    <div class="grid-2">
+      <article class="card" data-filter-values={JSON.stringify({topic:['Security']})}><p class="eyebrow">Security · PSAF v{psaf.version}</p><h3><a href="/writing/psaf">{psaf.title}</a></h3><p>{psaf.summary}</p><p class="small muted">Updated 10 December 2026 · Framework proposal</p><a class="more" href="/writing/psaf">Read the framework →</a></article>
+      {architectureNotes.map(note => <article class="card" data-filter-values={JSON.stringify({topic:[note.topic]})}><p class="eyebrow">{note.topic}</p><h3><a href={`/writing/${note.id}`}>{note.title}</a></h3><p>{note.excerpt}</p><p class="small muted">{note.publishedLabel} · {note.readTime}</p><a class="more" href={`/writing/${note.id}`}>Read the note →</a></article>)}
+    </div>
+  </FilterPanel>
+</section>

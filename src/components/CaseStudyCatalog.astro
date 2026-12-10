@@ -1,0 +1,35 @@
+---
+import FilterPanel from './FilterPanel.astro';
+import Diagram from './Diagram.astro';
+import { caseStudies } from '../data/caseStudies';
+import { featuredSystems } from '../data/featuredSystems';
+const diagrams = Object.fromEntries(featuredSystems.map((item, index) => [caseStudies[index].id, item.diagram]));
+const enterpriseDiagrams: Record<string, string> = {
+  'nic-gateways-enterprise': 'flowchart LR\n P[Service channels] --> G[Integration gateway]\n G --> B[Schema and policy boundary]\n B --> N[Agency verification]\n G --> A[Correlated audit]',
+  'telecom-snmp-enterprise': 'flowchart LR\n N[Network elements] --> C[Partitioned collectors]\n C --> Q[Bounded event queues]\n Q --> F[Fault correlation]\n Q --> O[Operational evidence]',
+  'rtls-sdaia-enterprise': 'flowchart LR\n E[Edge sensors] --> G[API and tenant boundary]\n G --> I[IoT ingestion]\n I --> T[Time-series processing]\n I --> M[Tenant metadata]',
+  'fintech-pci-enterprise': 'flowchart LR\n W[Workload identity] --> P[Policy boundary]\n P --> B[Billing service]\n B --> T[Payment provider]\n B --> E[Events and reconciliation]',
+};
+const careers: Record<string, string> = { 'nic-gateways-enterprise': 'raqmiyat', 'telecom-snmp-enterprise': 'ntg-telecom', 'rtls-sdaia-enterprise': 'ntg-iotsquared', 'fintech-pci-enterprise': 'independent-2026' };
+const category = (value: string) => value === 'enterprise' ? 'Enterprise delivery' : 'Projects & reference architectures';
+---
+<section id="case-studies" class="stack" aria-labelledby="case-studies-title">
+  <div class="section-head"><p class="eyebrow">Work · Architecture &amp; engineering evidence</p><h2 id="case-studies-title">Enterprise delivery &amp; <em class="editorial">engineering projects</em></h2><p class="prose">Client delivery narratives and public engineering projects answer different evidence questions. Each entry states its scope, architecture and validation limits.</p></div>
+  <FilterPanel id="case-studies" label="Filter architecture case studies" filters={[{ key: 'category', label: 'Evidence category', options: ['Enterprise delivery', 'Projects & reference architectures'] }]}>
+    <div class="grid-2">
+      {caseStudies.map(item => <article id={`case-${item.id}`} class="card case-study" data-filter-values={JSON.stringify({ category: [category(item.evidenceCategory)] })}>
+        <p class="eyebrow">{item.index} · {category(item.evidenceCategory)}</p><h3>{item.title}</h3><p>{item.summary}</p><p class="small muted">{item.status}</p>
+        <details><summary>Read the architecture case study</summary><div class="stack case-study-body">
+          <h4>Business context &amp; role</h4><p>{item.businessContext}</p><p>{item.myRole}</p>
+          <h4>Architecture &amp; decisions</h4><p>{item.architecture}</p><ul>{item.decisionsAndControls.map(decision => <li>{decision}</li>)}</ul>
+          <Diagram code={diagrams[item.id] ?? enterpriseDiagrams[item.id]} caption={`${item.title} · illustrative topology, not an operational measurement`} />
+          <h4>Security &amp; resilience</h4><p>{item.security}</p><p>{item.resilience}</p>
+          <h4>Performance, cost &amp; evidence</h4><p>{item.performanceAndCost}</p><p class="note small">{item.evidence}</p>
+          <p class="small muted">{item.stack.join(' · ')}</p>
+          {careers[item.id] && <a href={`/about#career-${careers[item.id]}`}>Related career record and documentary evidence →</a>}
+        </div></details>
+        <div class="actions">{item.repoUrl && <a class="more" href={item.repoUrl}>Source repository →</a>}{item.liveUrl && <a class="more" href={item.liveUrl}>Open live reference →</a>}</div>
+      </article>)}
+    </div>
+  </FilterPanel>
+</section>

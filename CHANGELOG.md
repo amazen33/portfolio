@@ -7,9 +7,14 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-10
+
 ### Changed
 
-- Set the next release base to 2.2.1 after PSAF v0.5 and site 2.2.0.
+- Adapt portfolio-v2 b7dba96 into the existing Astro portfolio: refreshed editorial hero, five architecture pillars, ten categorized case studies and five architecture notes alongside canonical PSAF v0.5.
+- Retain CV-first navigation, Remote advisory, compact portrait, sanitized credential previews, services and existing routes; add the note routes to the sitemap.
+- Use Navy + Gold and warm-ivory Light Navy palettes, and remove the GitHub README generator in line with the latest source revision.
+- Distinguish enterprise career evidence, implementation status and independently measured outcomes in the imported content.
 
 ## [2.2.0] - 2026-12-10
 

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { architectureNotes, type ArchitectureNote } from '../../data/architectureNotes';
+interface Props { note: ArchitectureNote; }
+export function getStaticPaths() { return architectureNotes.map(note => ({params:{slug:note.id},props:{note}})); }
+const { note } = Astro.props as Props;
+---
+<Base title={note.title} description={note.excerpt} article={{headline:note.title,published:'2026-12-10'}}>
+  <article class="stack-lg article">
+    <header class="stack"><p class="eyebrow">Architecture note · {note.topic}</p><h1>{note.title}</h1><p class="lede">{note.excerpt}</p><p class="small muted">10 December 2026 · {note.readTime} · Adapted from the portfolio-v2 architecture series</p></header>
+    <section class="stack prose" aria-labelledby="takeaways"><h2 id="takeaways">Key takeaways</h2><ul class="stack">{note.keyTakeaways.map(takeaway => <li>{takeaway}</li>)}</ul></section>
+    {note.sections.map((section,index) => <section class="stack prose" aria-labelledby={`section-${index}`}><h2 id={`section-${index}`}>{section.heading}</h2><p>{section.body}</p></section>)}
+    <footer class="article-foot stack"><p class="note prose">This note describes architecture reasoning and design patterns. It does not establish deployment status, measured resilience, compliance certification or control effectiveness.</p><div class="actions"><a href="/writing">All architecture writing →</a>{note.relatedCaseStudyId && <a href={`/work#case-${note.relatedCaseStudyId}`}>Related architecture case study →</a>}<a href="/writing/psaf">PSAF assurance framework →</a></div></footer>
+  </article>
+</Base>
