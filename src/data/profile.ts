@@ -8,6 +8,10 @@ export const profile = {
   venture: 'Founder & Product Lead, Twinfra',
   location: 'Based in Cairo · Advisory and focused engagements across Egypt and GCC markets',
   experience: '21+',
+  experienceLabel: '21+ years in enterprise technology and architecture',
+  technologySince: '2004',
+  homeBase: 'Cairo, Egypt',
+  currentPractice: 'Remote advisory',
   markets: ['Egypt', 'Saudi Arabia', 'Kuwait', 'Qatar'],
   tagline:
     'I define target-state architectures, roadmaps, standards and governance, and guide delivery from discovery to operations: from national government integrations to banking and fintech payment streams.',

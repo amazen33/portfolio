@@ -39,7 +39,7 @@ export const career = [
     "location": "Remote",
     "startDate": "2026-02",
         "highlights": [
-      "Platform modernisation and cloud networking: modernised SpectroTank as AWS cloud-native microservices, defining service connectivity with VPC, VPC Lattice, PrivateLink, NLB/ALB and WAF, with Istio mTLS and SPIFFE/SPIRE workload identity.",
+      "Platform modernisation and cloud networking: modernised an IoT platform as AWS cloud-native microservices, defining service connectivity with VPC, VPC Lattice, PrivateLink, NLB/ALB and WAF, with Istio mTLS and SPIFFE/SPIRE workload identity.",
       "Fintech billing and payment architecture: designed Stripe Billing and Payments API integrations for usage-based billing, pay-as-you-go pricing, automated payment processing and subscription lifecycle management across international markets.",
       "Event-driven payment platforms: architected Kafka payment-streaming pipelines using MirrorMaker 2 and Schema Registry for transaction monitoring, fraud detection, anomaly identification and predictive risk scoring.",
       "Enterprise architecture and security governance: applied TOGAF ADM, C4 and PCI DSS 4.0; defined cardholder data environment (CDE) boundaries, policy as code and secrets-management controls using OPA, Kyverno and OpenBao.",

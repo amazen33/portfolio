@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   var palette = 'gold';
-  try { var saved = localStorage.getItem('portfolio-palette'); if (saved === 'ivory' || saved === 'light-navy') palette = 'ivory'; } catch (error) {}
+  try { var saved = localStorage.getItem('portfolio-palette'); if (saved === 'ivory' || saved === 'light-navy') palette = 'ivory'; } catch { /* Storage is optional; use the default palette. */ }
   function apply(value) {
     root.dataset.accent = value;
     root.dataset.theme = value === 'ivory' ? 'light' : 'dark';
@@ -17,7 +17,7 @@
       var button = event.target instanceof Element && event.target.closest('[data-palette]');
       if (!button) return;
       palette = button.dataset.palette;
-      try { localStorage.setItem('portfolio-palette', palette); } catch (error) {}
+      try { localStorage.setItem('portfolio-palette', palette); } catch { /* Keep the selected palette for this page when storage is unavailable. */ }
       apply(palette);
       document.dispatchEvent(new Event('portfolio-palette-change'));
     });

@@ -13,9 +13,12 @@ Architecture advisory, application modernisation, sovereign cloud and applied AI
 npm ci
 npm run dev        # http://localhost:4321
 npm run build      # output in dist/
+npm run verify     # type checks, lint, content tests, build, then static-site contracts
 ```
 
 Pages Functions (`/functions`) run on Cloudflare. To try them locally: `npx wrangler pages dev dist`.
+
+Use Node.js 22.13 or later. PR and release workflows run the same repository-owned verification scripts. The content tests cover stable case-study routes, professional identity, implementation-status claims and reviewed credential hashes. The built-site tests cover sharing metadata, navigation, internal links and fragments, ARIA references and public-content boundaries.
 
 ## Deploy
 
@@ -39,6 +42,8 @@ No deploy token is stored in this repository.
 - `src/data/writing.ts` and `src/pages/writing/*`: technical articles, such as the Product Security Architecture Framework (PSAF).
 
 The default palette is Midnight Navy and Burnished Gold, with a warm-ivory Light Navy alternative. Palette choices persist locally. Fontsource serves Plus Jakarta Sans, Playfair Display and JetBrains Mono from the build.
+
+Every case study and architecture note has a permanent static URL. Catalogue details are optional quick previews. The public Architecture Practice & Technical Governance section describes delivery principles rather than private website or job-market strategy. See [second-review reconciliation](docs/reviews/2026-12-10-second-review.md).
 
 The current content/design migration follows owner-supplied [portfolio-v2 commit b7dba96](https://github.com/amazen33/portfolio-v2/commit/b7dba964876e9911808ce6bc48bf557ca1f240a1): ten categorized case studies, five architecture notes alongside the canonical PSAF article, a static five-pillar strip, two palettes and removal of the README generator. Existing Astro routes, CV-first navigation, Remote advisory positioning, sanitized evidence and PSAF v0.5 remain authoritative. No raw credential assets, AI Studio secret configuration or unsupported measured-results claims are imported.
 

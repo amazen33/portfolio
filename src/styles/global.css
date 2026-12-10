@@ -226,7 +226,7 @@ table.kv th { font: 700 0.95rem/1.4 var(--font-body); letter-spacing: 0; text-tr
 dialog { width: min(900px, calc(100% - 32px)); max-height: 88dvh; overflow: auto; padding: clamp(16px, 4vw, 32px); border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 dialog::backdrop { background: rgb(0 0 0 / 0.65); }
 dialog form { display: flex; justify-content: flex-end; }
-body:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; }
 .preview-viewport { overflow: auto; max-height: 55dvh; border: 1px solid var(--rule); }
 .preview-viewport img { display: block; width: 100%; height: auto; }
 [data-credential-preview] { display: grid; gap: 12px; }

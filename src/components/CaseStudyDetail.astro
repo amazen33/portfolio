@@ -1,0 +1,21 @@
+---
+import Diagram from './Diagram.astro';
+import type { CaseStudy } from '../data/caseStudies';
+import { caseStudyCareers, caseStudyDiagram } from '../data/caseStudyRoutes';
+interface Props { item: CaseStudy; preview?: boolean; }
+const { item, preview = false } = Astro.props as Props;
+const Heading = preview ? 'h4' : 'h2';
+---
+<div class="stack case-study-body">
+  <Heading>Business context</Heading><p>{item.businessContext}</p>
+  <Heading>My role</Heading><p>{item.myRole}</p>
+  <Heading>Architecture</Heading><p>{item.architecture}</p>
+  <Diagram code={caseStudyDiagram(item.id)} caption={`${item.title} · illustrative topology, not an operational measurement`} />
+  <Heading>Decisions and controls</Heading><ul>{item.decisionsAndControls.map(decision => <li>{decision}</li>)}</ul>
+  <Heading>Security</Heading><p>{item.security}</p>
+  <Heading>Resilience</Heading><p>{item.resilience}</p>
+  <Heading>Performance and cost</Heading><p>{item.performanceAndCost}</p>
+  <Heading>Evidence</Heading><p class="note small">{item.evidence}</p>
+  <p class="small muted">{item.stack.join(' · ')}</p>
+  {caseStudyCareers[item.id] && <a href={`/about#career-${caseStudyCareers[item.id]}`}>Related career record and documentary evidence →</a>}
+</div>

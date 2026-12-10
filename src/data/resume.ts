@@ -2,6 +2,7 @@ import baseResume from './resume.json';
 import { career, type CareerRecord } from './career';
 import { credentials } from './credentials';
 import { consultantPositioning } from './services';
+import { profile } from './profile';
 
 const records: readonly CareerRecord[] = [...career].sort((a, b) => b.startDate.localeCompare(a.startDate));
 export const formatCareerDate = (value: string) => {
@@ -14,7 +15,7 @@ export const formatCareerDate = (value: string) => {
 // Preserve the CV's existing shape while sourcing career and credentials once.
 export default {
   ...baseResume,
-  basics: { ...baseResume.basics, label: consultantPositioning.title },
+  basics: { ...baseResume.basics, label: consultantPositioning.title, summary: `${profile.experienceLabel}. ${baseResume.basics.summary}` },
   work: records.filter(record => record.section === 'work').map(record => ({
     ...record, highlights: record.highlights ?? [],
   })),
