@@ -7,9 +7,12 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-10
+
 ### Changed
 
-- Set the next release base to 2.1.2 after the arrow-only navigation patch in 2.1.1.
+- Publish PSAF v0.5 proposed agent assurance profiles AI-003–008, a twelve-case adversarial matrix and a staged implementation roadmap, preserving AI-002 financial integrity and the separate PQC profile.
+- Update the present role to Remote advisory across the portfolio and README export and make the home arrow more compact.
 
 ## [2.1.1] - 2026-12-06
 

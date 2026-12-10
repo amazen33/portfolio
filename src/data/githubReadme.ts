@@ -16,11 +16,11 @@ export function generateGithubReadme(palette: keyof typeof paletteColors = 'gold
   return `[Portfolio](https://amazen33.dev/) · [ChaosAI Lab](https://chaos.amazen33.dev/) · [LinkedIn](https://www.linkedin.com/in/amazen33) · [Email](mailto:hello@amazen33.dev)
 
 ${badge('21+ Years Enterprise IT')}
-${badge('Independent Consultant (Riyadh, KSA)')}
+${badge('Remote advisory')}
 ${badge('Home Base: Cairo, Egypt')}
 ${badge('Open To: GCC On-Site · Remote · Egypt')}
 
-Principal Solution Architect and Technical Team Lead, working as an **Independent Consultant in Riyadh, KSA and Remote International**. Founder of **Twinfra**.
+Principal Solution Architect and Technical Team Lead, working as an **Independent Consultant providing Remote advisory internationally**. Founder of **Twinfra**.
 
 I connect architecture decisions with application modernisation, sovereign cloud, security governance and applied AI. My track record spans **4 Regional Markets — Egypt, Saudi Arabia, Kuwait and Qatar**.
 
@@ -29,7 +29,7 @@ My career pivot began as an Account Specialist in December 2001. SCJP Java 2 Pla
 \`\`\`yaml
 role: Principal Solution Architect — Independent Consultant
 home_base: Cairo, Egypt
-current_practice: Riyadh, Saudi Arabia and Remote International
+current_practice: Remote advisory — International
 architecture: [TOGAF ADM, C4 L1-L3, DDD, Zero Trust, PCI DSS 4.0, PSAF]
 engineering: [Java 21 LTS, Spring Boot 3+, Jakarta EE 11, Quarkus, Python, Rust, Go, TypeScript]
 platform: [AWS VPC Lattice, Kubernetes, Kafka]
@@ -40,7 +40,7 @@ ai_and_workflow: [TensorFlow, Spring AI, RAG, Apache Ignite, Flowable, Apache Ai
 
 | Period | Practice and organization | Market |
 | --- | --- | --- |
-| 2026–present | Independent Consultant · Principal Cloud & Enterprise Architect | Riyadh, Saudi Arabia · Remote International |
+| 2026–present | Independent Consultant · Remote advisory | Remote International |
 | 2024–2025 | NTG Clarity · Telecom and distributed architecture | Saudi Arabia / Egypt |
 | 2022–2023 | NTG Clarity · IoTSquared enterprise IoT engagement | Riyadh, Saudi Arabia |
 | 2020–2021 | Independent Consultant · IT-Blocks application modernisation | Cairo, Egypt |

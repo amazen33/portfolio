@@ -27,7 +27,7 @@ No deploy token is stored in this repository.
 
 ## Content
 
-- **PSAF v0.4:** [Read the framework](https://amazen33.dev/writing/psaf) and its [cryptographic agility & post-quantum readiness profile](https://amazen33.dev/writing/psaf#quantum-readiness). The article retains the seven-capability lifecycle and adds acceptance criteria for `PSAF-CRYPTO-001`, five proposed ChaosAI scenarios, and a future hybrid TLS experiment contract. These proposals are not implemented lab scenarios or measured experiment results. The canonical article source is `src/pages/writing/psaf.astro`; its lifecycle/scenario data is in `src/data/psafPqc.ts` and version metadata is in `src/data/writing.ts`.
+- **PSAF v0.5:** [Read the framework](https://amazen33.dev/writing/psaf) and its [cryptographic agility & post-quantum readiness profile](https://amazen33.dev/writing/psaf#quantum-readiness). The article retains the seven-capability lifecycle and adds acceptance criteria for `PSAF-CRYPTO-001`, five proposed ChaosAI scenarios, and a future hybrid TLS experiment contract. These proposals are not implemented lab scenarios or measured experiment results. The canonical article source is `src/pages/writing/psaf.astro`; its lifecycle/scenario data is in `src/data/psafPqc.ts` and version metadata is in `src/data/writing.ts`.
 - `src/data/profile.ts`: identity and links.
 - `src/data/career.ts` and `credentials.ts`: career dates, source distinctions and public evidence summaries.
 - `src/data/resume.ts`: CV view assembled from those records and the remaining strengths and skills in `resume.json`.
@@ -45,3 +45,5 @@ Credential downloads are redacted and cropped extracts. They preserve original h
 ## Licence
 
 Code: MIT (see `LICENSE`). Written content: © Ahmed Mazen. Fonts: SIL Open Font License, self-hosted through Fontsource.
+
+PSAF v0.5 adds proposed agent/MCP profiles AI-003–008 and a 12-case adversarial acceptance matrix. See [agent assurance](https://amazen33.dev/writing/psaf#agent-assurance). Existing AI-002 financial integrity and the PQC profile retain their identifiers and maturity boundaries.

@@ -254,7 +254,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .workspace-bar { border-bottom:1px solid var(--rule); background:var(--surface-inset); padding:12px 0; font-size:.75rem; }
 .workspace-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
 .palette-switch { display:flex; flex-wrap:wrap; gap:5px; }
-.back-home { display:inline-flex; align-items:center; gap:8px; margin-top:24px; padding:10px 16px; border:1px solid var(--rule); border-radius:8px; color:var(--accent-text); text-decoration:none; font-weight:600; }
+.back-home { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; font-size:14px; margin-top:16px; padding:0; border:1px solid var(--rule); border-radius:8px; color:var(--accent-text); text-decoration:none; font-weight:600; }
 .back-home:hover { background:var(--surface); border-color:var(--accent-border); }
 .palette-switch button { color:var(--muted); background:transparent; border:1px solid var(--rule); border-radius:6px; padding:8px 10px; font:inherit; cursor:pointer; }
 .palette-switch button[aria-pressed="true"] { color:var(--accent-text); border-color:var(--accent-border); background:var(--surface); }
