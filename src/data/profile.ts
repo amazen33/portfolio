@@ -3,7 +3,8 @@ import { consultantPositioning } from './services';
 // Shared public identity and links.
 export const profile = {
   name: 'Ahmed Mazen',
-  title: consultantPositioning.title,
+  title: 'Principal Solution Architect & Technical Leader',
+  practiceTitle: consultantPositioning.title,
   roleLine: consultantPositioning.summary,
   venture: 'Founder & Product Lead, Twinfra',
   location: 'Based in Cairo · Advisory and focused engagements across Egypt and GCC markets',

@@ -7,7 +7,7 @@ export const writing = [
     summary:
       'An evidence-driven product security lifecycle with agentic AI and financial integrity profiles, cryptographic agility controls, and proposed post-quantum resilience experiments.',
     published: '2026-11-24',
-    modified: '2026-12-10',
+    modified: '2026-12-11',
     version: '0.5',
     readingTime: '24 min read'
   }

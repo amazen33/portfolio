@@ -1,11 +1,12 @@
 // Featured work. Status labels are deliberately conservative: "dev-validated" or "in progress", never "production".
+import { twinfra } from './twinfra';
 export const work = [
   {
     slug: 'twinfra',
     name: 'Twinfra',
-    kicker: 'AWS-compatible private cloud · MIT',
+    kicker: 'Private cloud · Planned AWS API compatibility',
     summary:
-      'Your AWS twin, on your own infrastructure. The AWS CLI, SDKs and CloudFormation run on your own hardware and switch to AWS by changing one profile.',
+      twinfra.summary,
     status: { label: 'Development environment running · AWS API layer next', tone: 'live' },
     repo: { label: 'github.com/amazen33/twinfra', href: 'https://github.com/amazen33/twinfra' }
   },

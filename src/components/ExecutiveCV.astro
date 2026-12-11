@@ -6,7 +6,7 @@ import { profile } from '../data/profile';
   <form method="dialog"><button class="btn secondary">Close CV</button></form>
   <div class="stack">
     <h2 id="executive-title">Ahmed Mazen · Executive CV</h2>
-    <p>Principal Solution Architect &amp; Technical Team Lead · Independent Consultant.</p>
+    <p>{profile.title} · {profile.practiceTitle} · {profile.currentPractice}.</p>
     <p>{profile.experienceLabel}, including application modernisation, sovereign cloud, security governance and applied AI.</p>
     <ul><li>TOGAF ADM, C4 and architecture decision records</li><li>Java 21 LTS, Spring Boot 3+, Jakarta EE 11, AWS and Kubernetes</li><li>TensorFlow, Spring AI, RAG, workflow and distributed data integration</li></ul>
     <a class="btn primary" href="/cv">Read, print or save the full CV</a>

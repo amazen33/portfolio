@@ -1,6 +1,6 @@
 # amazen33.dev
 
-Portfolio and live CV of **Ahmed Mazen**, Independent Enterprise Consultant and Principal Solution Architect.
+Portfolio and live CV of **Ahmed Mazen**, Principal Solution Architect & Technical Leader, practising as an Independent Enterprise Consultant through Remote advisory.
 Architecture advisory, application modernisation, sovereign cloud and applied AI across four regional markets.
 
 - **Stack:** Astro (static) on Cloudflare Pages, with Pages Functions for edge features. See [ADR-0001](docs/adr/0001-hosting.md).
@@ -47,6 +47,8 @@ No deploy token is stored in this repository.
 The default palette is Midnight Navy and Burnished Gold, with a warm-ivory Light Navy alternative. Palette choices persist locally. Fontsource serves Plus Jakarta Sans, Playfair Display and JetBrains Mono from the build.
 
 Every case study and architecture note has a permanent static URL. Catalogue details are optional quick previews. The public Architecture Practice & Technical Governance section describes delivery principles rather than private website or job-market strategy. See [second-review reconciliation](docs/reviews/2026-12-10-second-review.md).
+
+Twinfra's portfolio status is centralized in `src/data/twinfra.ts`: the development environment is owner-reported, AWS API compatibility is planned, and conformance/recovery acceptance is not a measured result. Leadership highlights link to existing career and case-study evidence; current client identity remains private. The PSAF executive adoption guide adds an entry point without changing the v0.5 control IDs or lifecycle order.
 
 The current content/design migration follows owner-supplied [portfolio-v2 commit b7dba96](https://github.com/amazen33/portfolio-v2/commit/b7dba964876e9911808ce6bc48bf557ca1f240a1): ten categorized case studies, five architecture notes alongside the canonical PSAF article, a static five-pillar strip, two palettes and removal of the README generator. Existing Astro routes, CV-first navigation, Remote advisory positioning, sanitized evidence and PSAF v0.5 remain authoritative. No raw credential assets, AI Studio secret configuration or unsupported measured-results claims are imported.
 

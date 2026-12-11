@@ -7,6 +7,37 @@ import { additionalCaseStudies, caseStudyDiagram, caseStudyPath, curatedCaseIds 
 import { career } from '../src/data/career';
 import { profile } from '../src/data/profile';
 import { architectureNotes } from '../src/data/architectureNotes';
+import { twinfra } from '../src/data/twinfra';
+import { work } from '../src/data/work';
+import { featuredSystems } from '../src/data/featuredSystems';
+import { services } from '../src/data/services';
+import type { CareerRecord } from '../src/data/career';
+
+test('Twinfra public descriptions share a planned-compatibility status rather than claiming conformance', () => {
+  for (const item of [caseStudies.find(item=>item.id==='twinfra'),work.find(item=>item.slug==='twinfra'),featuredSystems.find(item=>item.id==='twinfra')]) {
+    assert.ok(item); assert.equal(item.summary,twinfra.summary);
+  }
+  assert.match(twinfra.summary,/planned AWS API compatibility/);
+  assert.match(twinfra.summary,/not a validated capability/);
+  assert.equal(twinfra.compatibility.length,4);
+  for(const row of twinfra.compatibility) assert.match(row.state,/Planned|Target architecture/);
+  const note=architectureNotes.find(item=>item.id==='twinfra-sovereign-cloud');assert.ok(note);
+  assert.doesNotMatch(JSON.stringify(note),/9 automated|6 prior|parity remains boring/);
+});
+
+test('approved positioning and client relationships preserve privacy, dates and evidence limits', () => {
+  assert.equal(profile.title,'Principal Solution Architect & Technical Leader');
+  assert.equal(profile.practiceTitle,'Independent Enterprise Consultant');
+  const record=(id:string):CareerRecord=>{const item=career.find(item=>item.id===id);assert.ok(item);return item;};
+  assert.match(record('independent-2026').relationship!,/client unnamed/);
+  assert.match(record('raqmiyat').relationship!,/not direct employment by ELM/);
+  assert.match(record('ntg-iotsquared').relationship!,/not the client assignment/);
+  assert.deepEqual([record('raqmiyat').startDate,record('raqmiyat').endDate],['2013-11-23','2018-08-13']);
+  assert.deepEqual([record('ntg-iotsquared').startDate,record('ntg-iotsquared').endDate],['2022-12-25','2023-12-24']);
+  assert.match(record('beshara').dateNote!,/remains unresolved/);
+  assert.equal(services.length,5);
+  for(const service of services) {assert.ok(service.engagementModel);assert.ok(service.exampleDeliverable);}
+});
 
 test('all ten case studies have unique permanent routes and complete evidence fields', () => {
   assert.equal(caseStudies.length, 10);

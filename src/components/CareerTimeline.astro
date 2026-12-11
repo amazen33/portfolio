@@ -33,7 +33,7 @@ const entries = [
   })),
   ...career.map((record: CareerRecord) => ({
     id: record.id, date: record.startDate, title: record.position, organization: record.name,
-    summary: [record.summary, record.dateNote].filter(Boolean).join(' '),
+    summary: [record.summary, record.relationship, record.dateNote].filter(Boolean).join(' '),
     period: `${formatCareerDate(record.startDate)} – ${record.endDate ? formatCareerDate(record.endDate) : 'present'}`,
     countries: countries(record),
     evidence: credentials.filter(item => 'careerId' in item && item.careerId === record.id)

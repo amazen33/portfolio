@@ -61,3 +61,20 @@ test('practice copy and contact workflow describe the service rather than privat
   const contactHtml=readFileSync('dist/contact.html','utf8');
   assert.match(contactHtml,/<!--email_off-->[\s\S]*?href="mailto:hello@amazen33\.dev\?subject=Architecture%20engagement"[\s\S]*?Prepare email[\s\S]*?<!--\/email_off-->/);
 });
+
+test('review content is discoverable in static HTML with honest maturity and source distinctions', () => {
+  for(const file of ['index','about','cv']) {
+    const body=readFileSync(`dist/${file}.html`,'utf8');
+    assert.match(body,/Architecture leadership in practice/);
+    assert.match(body,/Independent Enterprise Consultant/);
+    assert.match(body,/Principal Solution Architect &amp; Technical Leader/);
+  }
+  const twinfra=readFileSync('dist/work/twinfra.html','utf8');
+  assert.match(twinfra,/acceptance plan, not a scored compatibility matrix/);
+  assert.match(twinfra,/not a validated capability/);
+  assert.doesNotMatch(twinfra,/Same CLI, same SDKs|One test suite runs against real AWS|tested failover runbook/);
+  assert.match(readFileSync('dist/cv.html','utf8'),/not direct employment by ELM/);
+  assert.match(readFileSync('dist/writing/psaf.html','utf8'),/Executive adoption guide/);
+  assert.match(readFileSync('dist/services.html','utf8'),/Example deliverable/);
+  assert.match(readFileSync('dist/contact.html','utf8'),/Technical leadership conversations/);
+});

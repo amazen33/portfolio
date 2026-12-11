@@ -11,6 +11,7 @@ const published = new Date(`${meta.published}T00:00:00Z`).toLocaleDateString('en
 const modified = new Date(`${meta.modified}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const toc: [string, string, [string, string]?][] = [
+  ['adoption-start', 'Executive adoption guide'],
   ['vision', 'Vision and mission'],
   ['principles', 'Foundational principles'],
   ['lifecycle', 'Product security lifecycle'],
@@ -215,6 +216,19 @@ const roadmap = [
       </dl>
     </header>
 
+    <section class="stack prose" aria-labelledby="adoption-start">
+      <h2 id="adoption-start">Executive adoption guide</h2>
+      <p>Start with one product and one important business outcome. PSAF is an evolving architecture proposal, not a certification or evidence that a control is effective merely because it is documented.</p>
+      <ol>
+        <li><strong>Agree scope and ownership.</strong> Name a product owner, security/risk owner and delivery lead. Record critical data, dependencies, trust boundaries and the consequence of failure.</li>
+        <li><strong>Select the relevant controls.</strong> Use the <a href="#lifecycle">seven-capability lifecycle</a> as the core. Add <a href="#agent-assurance">agent assurance</a>, <a href="#financial-products">financial integrity</a> or <a href="#quantum-readiness">cryptographic migration</a> controls only where the product needs them. Preserve the published control IDs when mapping them to a local register.</li>
+        <li><strong>Define acceptance before implementation.</strong> For each control, record its owner, intended behavior, enforcement point, positive/negative test, required evidence and review date. An absent test result remains unevaluated.</li>
+        <li><strong>Verify independently.</strong> Builders supply implementation evidence; a designated reviewer evaluates the exact artifact and environment. A green pipeline is evidence of the checks it ran, not proof of all runtime security or business invariants.</li>
+        <li><strong>Make an accountable release decision.</strong> The risk owner records acceptance or a time-limited exception, with compensating controls and an expiry. Re-evaluate after material architecture, identity, dependency or business-state changes.</li>
+      </ol>
+      <p><strong>Minimum adoption pack:</strong> a system-boundary view, a versioned control register, verification receipts, an exception log and an improvement backlog. Use the <a href="#maturity">maturity model</a> to describe evidence depth, and the <a href="#roadmap">implementation roadmap</a> to sequence work.</p>
+      <p>ChaosAI supports failure-mode discussion today. Infrastructure fault injection and measured recovery remain separate empirical work; illustrative scenarios do not establish effectiveness.</p>
+    </section>
     <nav class="toc prose" aria-labelledby="toc-h">
       <h2 id="toc-h" class="eyebrow">Contents</h2>
       <ol>
