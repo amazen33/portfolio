@@ -58,4 +58,6 @@ test('practice copy and contact workflow describe the service rather than privat
   const contact=pages.get(path.join(root,'contact.html'))!;
   assert.ok(contact.some(node=>node.tagName==='a'&&text(node)==='Prepare email'&&attr(node,'href')?.startsWith('mailto:')));
   assert.ok(contact.some(node=>text(node).includes('Nothing is submitted to this website')));
+  const contactHtml=readFileSync('dist/contact.html','utf8');
+  assert.match(contactHtml,/<!--email_off-->[\s\S]*?href="mailto:hello@amazen33\.dev\?subject=Architecture%20engagement"[\s\S]*?Prepare email[\s\S]*?<!--\/email_off-->/);
 });

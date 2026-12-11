@@ -24,3 +24,7 @@ The dependency audit reports four moderate entries in the existing Astro / SVGO 
 ## Verification commands
 
 `npm ci --no-audit --no-fund` then `npm run verify` and `python .github/scripts/release_check.py check` reproduce local checks. Content tests validate permanent routes, evidence boundaries, professional identity and reviewed credential hashes; built-site tests cover canonical/share metadata, sitemap membership, all internal links and fragments, navigation, ARIA references and stale private-strategy copy.
+
+## Production follow-up, 11 December 2026
+
+The candidate passed browser acceptance and all 104 published asset hashes matched. Production-domain acceptance then exposed a zone-level email-obfuscation rewrite of the contact mailto link, which made it depend on JavaScript. Version 2.4.1 wraps only the public contact card in Cloudflare's documented `email_off` markers and asserts that the static build retains them. Zone-wide settings remain unchanged. Reference: https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/ . Production acceptance must verify the mailto link with JavaScript disabled, in addition to the asset hashes.
