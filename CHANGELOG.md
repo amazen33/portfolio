@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.4.2 after the production contact-link fix in 2.4.1.
+
 ## [2.4.1] - 2026-12-11
 
 ### Fixed
