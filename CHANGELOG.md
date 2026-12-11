@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.4.3 after the dependency-advisory remediation in 2.4.2.
+
 ## [2.4.2] - 2026-12-11
 
 ### Changed
