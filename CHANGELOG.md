@@ -7,6 +7,10 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+### Changed
+
+- Set the next release base to 2.5.1 after the portfolio review and maturity clarification in 2.5.0.
+
 ## [2.5.0] - 2026-12-11
 
 ### Changed
