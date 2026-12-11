@@ -45,7 +45,7 @@ jobs:
       - name: Install (lockfile only)
         run: npm ci --no-audit --no-fund
       - name: Check, test and build
-        run: npm run check && npm run lint && npm test && npm run build && npm run test:site
+        run: npm run audit:dependencies && npm run verify
       - name: Check the build output
         run: |
           test -f dist/index.html

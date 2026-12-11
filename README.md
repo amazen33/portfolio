@@ -14,11 +14,14 @@ npm ci
 npm run dev        # http://localhost:4321
 npm run build      # output in dist/
 npm run verify     # type checks, lint, content tests, build, then static-site contracts
+npm run audit:dependencies # registry-backed audit; fails on any reported severity
 ```
 
 Pages Functions (`/functions`) run on Cloudflare. To try them locally: `npx wrangler pages dev dist`.
 
 Use Node.js 22.13 or later. PR and release workflows run the same repository-owned verification scripts. The content tests cover stable case-study routes, professional identity, implementation-status claims and reviewed credential hashes. The built-site tests cover sharing metadata, navigation, internal links and fragments, ARIA references and public-content boundaries.
+
+SVGO 4.1.0 still requests css-what 7. The scoped `overrides` in `package.json` pin both its direct parser edge and its css-select parser edge to css-what 8.1.0, addressing [selector boundary escaping](https://github.com/advisories/GHSA-4x64-245j-54h4), [parser recursion](https://github.com/advisories/GHSA-2xp8-p559-r942) and [serializer recursion](https://github.com/advisories/GHSA-9j36-46c5-8qff). Regression tests cover both dependency resolutions, malicious selector forms, deep parse/serialization and ordinary ESM/CommonJS SVG optimization. Reassess and remove the override when upstream SVGO declares a patched range and the same checks pass without it. CI and release builds require a successful dependency audit; no advisory exclusions are configured.
 
 ## Deploy
 

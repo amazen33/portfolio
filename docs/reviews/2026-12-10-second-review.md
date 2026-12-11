@@ -17,9 +17,9 @@ Reviewed on 10 December 2026 against the production Astro portfolio. The supplie
 
 Search-index refresh and Search Console recrawling are external to the deployment. A cached search result is not evidence of the currently served page. No search-engine recrawl or manual assistive-technology audit is claimed here.
 
-## Remaining dependency advisories
+## Dependency advisories: resolved in 2.4.2
 
-The dependency audit reports four moderate entries in the existing Astro / SVGO / css-select / css-what build-tool chain. Updating tsx removed the separate low-severity esbuild entry. No compatible upstream fix is currently offered for the remaining chain; npm's suggested fix would downgrade Astro to 5.15.9. This release does not force that framework downgrade or an unsupported parser-major override. The site builds static, authored content and exposes no SVG-upload endpoint, but that scope observation does not dismiss the advisories. Recheck the upstream fixes before the next dependency update.
+Versions 2.4.0–2.4.1 reported four moderate entries in the Astro / SVGO / css-select / css-what build-tool chain, representing three upstream css-what advisories. Version 2.4.2 scopes an exact css-what 8.1.0 override to both SVGO dependency edges. Local reproduction confirmed the former delimiter-escaping and deep parse/serialize failures, then verified the patched behavior and ordinary ESM/CommonJS SVG styling. The framework and selector engine remain unchanged. Dependency auditing now gates PR and release builds. This closes the reported parser advisories; it is not a claim that arbitrary untrusted SVG is safe to process. Reassess the override when SVGO adopts a patched dependency range.
 
 ## Verification commands
 
