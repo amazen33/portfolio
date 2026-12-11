@@ -12,12 +12,14 @@ export interface CareerRecord {
   highlights?: readonly string[];
   dateNote?: string;
   clients?: readonly { name: string; evidenceStatus: EvidenceStatus }[];
+  relationship?: string;
 }
 
 // Dates and role details are maintained here. Credentials link through careerId.
 export const career = [
   {
     "id": "independent-riyadh",
+    "relationship": "Independent practice · Remote advisory. Current client identity is not disclosed.",
     "section": "work",
     "name": "Independent Consultant",
     "position": "Principal Solution Architect · Remote advisory",
@@ -32,6 +34,7 @@ export const career = [
   },
   {
     "id": "independent-2026",
+    "relationship": "Selected independent consulting engagement; client unnamed. This engagement sits within the independent practice rather than identifying a separate employer.",
     "section": "work",
     "name": "Independent Consultant",
     "position": "Principal Cloud & Enterprise Architect",
@@ -63,6 +66,7 @@ export const career = [
   },
   {
     "id": "ntg-iotsquared",
+    "relationship": "Employer record: NTG Clarity. The IoTSquared assignment is described in the CV; the reviewed NTG letter supports the Java Architect role and dates, not the client assignment.",
     "section": "work",
     "name": "NTG Clarity",
     "position": "Java Architect",
@@ -97,6 +101,7 @@ export const career = [
   },
   {
     "id": "raqmiyat",
+    "relationship": "Employer record: Raqmiyat. The ELM assignment is described in the CV; the reviewed Raqmiyat letter supports the employer record and dates, not direct employment by ELM.",
     "section": "work",
     "name": "Raqmiyat",
     "position": "Application Modernisation · Senior Technical Consultant",

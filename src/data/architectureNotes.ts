@@ -1,5 +1,5 @@
 // Adapted from portfolio-v2 b7dba964876e9911808ce6bc48bf557ca1f240a1; PSAF remains the separately maintained v0.5 article.
-export interface ArchitectureNote { id:string; index:string; topic:string; readTime:string; publishedLabel:string; title:string; excerpt:string; keyTakeaways:string[]; sections:{heading:string;body:string}[]; relatedCaseStudyId?:string; }
+export interface ArchitectureNote { id:string; index:string; topic:string; readTime:string; publishedLabel:string; title:string; excerpt:string; keyTakeaways:string[]; sections:{heading:string;body:string}[]; relatedCaseStudyId?:string; modified?:string; }
 export const architectureNotes = [
   {
     "id": "jakarta-ee-spring-modernisation",
@@ -78,25 +78,26 @@ export const architectureNotes = [
   },
   {
     "id": "twinfra-sovereign-cloud",
+    "modified": "2026-12-11",
     "index": "05",
     "topic": "Cloud",
     "readTime": "1 min read",
     "publishedLabel": "Architecture note · 10 December 2026",
-    "title": "Why Twinfra Enforces MIT Clean-Room Licensing & 9 Automated CI Gates From Commit One",
-    "excerpt": "Designing an AWS-compatible sovereign private cloud where legal hygiene and regression discipline sit directly inside CI.",
+    "title": "Twinfra: planned AWS compatibility and the evidence it needs",
+    "excerpt": "A private-cloud architecture objective, with explicit boundaries between development, planned API compatibility and measured conformance.",
     "keyTakeaways": [
-      "Zero copyleft dependencies enforced by automated licence scanning prevents enterprise adoption blockers before they start.",
-      "Require ADRs before implementation code enters main so every API parity trade-off stays explicit.",
-      "Verify across 6 prior releases in CI so local cloud parity remains boring and trustworthy."
+      "AWS-compatible client workflows are a target; a running development environment does not establish parity.",
+      "Record service operations, versions, error semantics and authorization checks in a conformance matrix.",
+      "Review licence admission and implementation evidence separately from compatibility and recovery results."
     ],
     "sections": [
       {
         "heading": "Switching profiles instead of rewriting SDK calls",
-        "body": "Enterprises operating under strict sovereign residency want developers using unmodified AWS CLI, SDKs, and CloudFormation locally—with the ability to switch to public AWS by changing a single profile."
+        "body": "The objective is to support selected AWS CLI, SDK and CloudFormation workflows on private infrastructure. The API gateway and profile-switching experience are planned; supported operations and limits must be published with reproducible tests before claiming unchanged client behavior."
       },
       {
         "heading": "Engineering trust via constraints",
-        "body": "From the first commit, Twinfra documented ADRs upfront and wired 9 automated CI gates across 6 prior releases plus zero-copyleft checks. Those receipts prove rigor far louder than marketing adjectives."
+        "body": "ADRs and licence policy explain intent. Acceptance evidence must identify the tested commit, tool versions, service operations, negative authorization cases and durable results. Regional failover additionally needs measured recovery and data reconciliation. This portfolio does not publish a compatibility result or a production-readiness claim."
       }
     ],
     "relatedCaseStudyId": "twinfra"

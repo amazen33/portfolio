@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import resume, { formatCareerDate } from '../data/resume';
 import { profile } from '../data/profile';
+import LeadershipHighlights from '../components/LeadershipHighlights.astro';
 
 const period = (job: { startDate?: string; endDate?: string }) => {
   const fmt = (d?: string) => d ? formatCareerDate(d) : 'present';
@@ -15,7 +16,8 @@ const period = (job: { startDate?: string; endDate?: string }) => {
       <h1>{resume.basics.name}</h1>
       <img class="cv-portrait no-print" src="/assets/ahmed-mazen-portrait.png" alt="Ahmed Mazen, formal portrait" width="96" height="118" />
       <p class="role" style="font-family: var(--font-mono); color: var(--accent)">{resume.basics.label}</p>
-      <p class="muted">{profile.roleLine} · {profile.venture}</p>
+      <p class="muted">{profile.practiceTitle} · {profile.currentPractice} · {profile.venture}</p>
+      <p class="muted">{profile.roleLine}</p>
       <p class="prose">{resume.basics.summary}</p>
       <p class="small muted">
         {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
@@ -24,6 +26,7 @@ const period = (job: { startDate?: string; endDate?: string }) => {
       <div class="actions no-print"><button class="btn secondary" type="button" data-print>Print or save as PDF</button></div>
     </header>
 
+    <LeadershipHighlights />
     <section aria-labelledby="str-h">
       <h2 id="str-h">Leadership and architecture strengths</h2>
       <div class="table-wrap">
@@ -58,6 +61,9 @@ const period = (job: { startDate?: string; endDate?: string }) => {
               <h3>{job.position}</h3>
               <p class="org">{job.name}</p>
               {job.summary && <p class="muted small">{job.summary}</p>}
+              {job.relationship && <p class="small">{job.relationship}</p>}
+              {job.dateNote && <p class="note small">{job.dateNote}</p>}
+              <p class="small"><a href={`/about#career-${job.id}`}>Career context and evidence →</a></p>
               <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
             </div>
           </div>

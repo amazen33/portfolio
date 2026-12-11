@@ -12,6 +12,8 @@ const offerings: readonly ConsultingOffering[] = services;
       <p class="small muted">{service.proposedDuration.status} · {service.proposedDuration.min}–{service.proposedDuration.max} {service.proposedDuration.unit}</p>
       {!compact && (
         <>
+          <h3>Engagement model</h3><p>{service.engagementModel}</p>
+          <h3>Example deliverable</h3><p>{service.exampleDeliverable}</p>
           <h3>Prerequisites</h3><ul>{service.prerequisites.map(item => <li>{item}</li>)}</ul>
           <h3>Deliverables</h3><ul>{service.deliverables.map(item => <li>{item}</li>)}</ul>
           <h3>Acceptance criteria</h3><ul>{service.acceptanceCriteria.map(item => <li>{item}</li>)}</ul>

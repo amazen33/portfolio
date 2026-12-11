@@ -1,6 +1,7 @@
+import { twinfra } from './twinfra';
 export const featuredSystems = [
-  { id: 'twinfra', name: 'Twinfra', href: 'https://github.com/amazen33/twinfra', summary: 'AWS-compatible sovereign infrastructure with explicit service and trust boundaries.', status: 'Development platform',
-    diagram: 'flowchart LR\n C[CLI / SDK] --> G[API gateway]\n G --> I[Identity and policy]\n G --> K[Kubernetes controllers]\n K --> V[Compute / data services]' },
+  { id: 'twinfra', name: 'Twinfra', href: 'https://github.com/amazen33/twinfra', summary: twinfra.summary, status: twinfra.status,
+    diagram: 'flowchart LR\n C[Target CLI / SDK] -.-> G[Planned API gateway]\n G -.-> I[Identity and policy validation]\n G -.-> K[Target infrastructure controllers]\n K -.-> V[Compute / data services]' },
   { id: 'streaming-rag', name: 'Hybrid Streaming RAG Mesh', href: 'https://github.com/amazen33/omni-stream-RAG-mesh', summary: 'Streaming retrieval with identity, sensitive-data handling and auditable workflows.', status: 'Reference implementation',
     diagram: 'flowchart LR\n U[Authenticated request] --> P[Policy and PII boundary]\n P --> R[Retrieval]\n R --> M[Model inference]\n M --> A[Validated answer]\n P --> E[Audit evidence]' },
   { id: 'chaos-ai', name: 'ChaosAI Architecture Lab', href: 'https://chaos.amazen33.dev/', summary: 'Interactive failure-mode modeling with independent governance and recovery hypotheses.', status: 'Modeling prototype',

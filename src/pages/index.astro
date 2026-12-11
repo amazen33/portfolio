@@ -5,6 +5,8 @@ import ArchitectureWriting from '../components/ArchitectureWriting.astro';
 import StrategyKit from '../components/StrategyKit.astro';
 import ServiceCatalog from '../components/ServiceCatalog.astro';
 import DomainMatrix from '../components/DomainMatrix.astro';
+import LeadershipHighlights from '../components/LeadershipHighlights.astro';
+import { profile } from '../data/profile';
 ---
 <Base>
 <div class="stack-lg">
@@ -12,11 +14,12 @@ import DomainMatrix from '../components/DomainMatrix.astro';
 <div class="stack">
 <p class="eyebrow">Decisions first · Evidence over adjectives · Founder of Twinfra</p>
 <h1 id="hero-title">Architecting mission-critical <em class="editorial">cloud &amp; national</em> platforms that hold up in production.</h1>
-<p class="role">Independent Enterprise Consultant</p>
+<p class="role">{profile.title}</p>
+<p class="small muted">{profile.practiceTitle} · {profile.experienceLabel}</p>
 <p class="lede">I define target-state architectures, roadmaps, governance standards and zero-trust boundaries, guiding delivery from discovery to operations across national gateways, GCC telecoms, banking, fintech and sovereign cloud.</p>
 <p class="muted">TOGAF ADM and C4 connect architecture decisions with hands-on engineering in Java, Spring Boot, Jakarta EE, Python, TypeScript and Rust. I write the decisions down, and I still read and ship the code.</p>
 <p class="muted">Cairo, Egypt (Home) · Remote advisory · International</p>
-<div class="actions"><a class="btn primary" href="/services">Explore advisory &amp; sprints</a><a class="btn secondary" href="/cv">Read the executive CV</a></div>
+<div class="actions"><a class="btn primary" href="/cv">Read the executive CV</a><a class="btn secondary" href="/work">Explore architecture &amp; engineering work</a><a href="/contact">Discuss an architecture engagement</a></div>
 </div>
 <figure class="portrait-card">
 <img src="/assets/ahmed-mazen-portrait.png" alt="Ahmed Mazen wearing a formal suit" width="783" height="961" fetchpriority="high" />
@@ -24,6 +27,7 @@ import DomainMatrix from '../components/DomainMatrix.astro';
 </figure>
 </section>
 <section class="architecture-pillars" aria-label="Five intersecting architecture disciplines">{['Java 21 & IBM Enterprise', 'Cloud & Sovereign Hybrid', 'Distributed Systems', 'Streaming AI & RAG', 'Zero-Trust & Security'].map((pillar,index)=><p><span class="eyebrow">0{index+1}</span>{pillar}</p>)}</section>
+<LeadershipHighlights />
 <section id="credentials" class="strategy-banner stack" aria-labelledby="vault-title"><h2 id="vault-title">Official credentials &amp; experience letters</h2><p>Review technical mastery, leadership endorsements and cross-border delivery through sanitized documents and English summaries.</p><a href="/credentials" class="btn secondary">Open the credential vault</a></section>
 <CaseStudyCatalog />
 <ArchitectureWriting />

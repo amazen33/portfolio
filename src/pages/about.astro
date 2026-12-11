@@ -3,6 +3,7 @@ import OriginChapters from '../components/OriginChapters.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
 import DomainMatrix from '../components/DomainMatrix.astro';
 import Base from '../layouts/Base.astro';
+import LeadershipHighlights from '../components/LeadershipHighlights.astro';
 import { profile } from '../data/profile';
 ---
 <Base title="About" description={`About ${profile.name}: ${profile.roleLine}.`}>
@@ -16,7 +17,7 @@ import { profile } from '../data/profile';
     </header>
     <div class="stack prose">
       <p>
-        I'm an Independent Enterprise Consultant with {profile.experience} years across banking, fintech,
+        I'm a {profile.title} working as an {profile.practiceTitle}, with {profile.experience} years across banking, fintech,
         telecom, Saudi government platforms, education, IoT and enterprise platforms. I started in Java/Jakarta EE, IBM
         WebSphere, Db2, MQ and FileNet, Oracle and ISO 8583 banking middleware, and now combine Java EE / JSF modernisation with
         cloud and network architecture, Amazon DynamoDB, microservices, ESB/API integration, event streaming, cybersecurity
@@ -30,13 +31,15 @@ import { profile } from '../data/profile';
       </p>
       <p>
         My track record includes enterprise architecture across Java, cloud, platform engineering, cybersecurity and AI,
-        including the Independent Consultant engagement. I have also consulted independently on
+        through independent advisory and enterprise delivery roles. I have consulted independently on
         IoT platform modernisation, cloud networking, fintech integration and security through remote international engagements. I'm also
-        building <a href="/work/twinfra">Twinfra</a>, an MIT-licensed, AWS-compatible private cloud, and I write about security
+        building <a href="/work/twinfra">Twinfra</a>, a private-cloud development platform with planned AWS API compatibility, and I write about security
         architecture: see the <a href="/writing/psaf">Product Security Architecture Framework (PSAF)</a>.
       </p>
       <p class="muted">{profile.location}.</p>
     </div>
+    <section class="stack prose" aria-labelledby="leadership-progression"><h2 id="leadership-progression">From enterprise engineering to architecture leadership</h2><p>IBM WebSphere instruction and enterprise Java development established technical depth and knowledge transfer. Banking middleware and GCC government integration expanded that work into domain boundaries and cross-system delivery. Telecom and IoT architecture brought availability, data flows and operational constraints into the design. Today, Remote advisory connects those lessons to modernization roadmaps, technical governance and controlled AI integration.</p></section>
+    <LeadershipHighlights />
     <OriginChapters />
     <CareerTimeline />
     <DomainMatrix />

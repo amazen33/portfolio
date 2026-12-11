@@ -1,4 +1,5 @@
 // Adapted from the owner-supplied portfolio-v2; maturity and evidence claims reconciled with this site.
+import { twinfra } from './twinfra';
 export const caseStudySource = {
   "repository": "https://github.com/amazen33/portfolio-v2",
   "commit": "b7dba964876e9911808ce6bc48bf557ca1f240a1",
@@ -11,24 +12,24 @@ export const caseStudies = [
     "index": "01",
     "evidenceCategory": "product",
     "evidenceLabel": "Independent Product · Open Source",
-    "kicker": "AWS-Compatible Private Cloud · MIT Licence",
+    "kicker": "Private-cloud development · Planned AWS compatibility",
     "title": "Twinfra",
-    "status": "Development platform · AWS API compatibility is an engineering objective",
-    "summary": "Your AWS twin on your own hardware. Run unmodified AWS CLI, SDKs, and CloudFormation templates locally or on sovereign private infrastructure, switching back to public AWS by changing a single profile.",
+    "status": twinfra.status,
+    "summary": twinfra.summary,
     "businessContext": "Regulated GCC government and financial workloads often need AWS developer ergonomics while keeping sensitive payloads, local integration tests, and sovereign DR drills strictly inside on-premise network boundaries.",
     "myRole": "Founder & Product Lead — authored core architecture, ADR governance model, clean-licence CI policy, and compatibility gateway design.",
-    "architecture": "AWS CLI / SDK client requests route through a single profile endpoint into the Twinfra local control plane and service emulators without code rewrites.",
-    "architectureProblem": "Commercial cloud emulators frequently introduce copyleft licences or proprietary forks that break parity when promoting workloads to production AWS.",
+    "architecture": "The target architecture proposes a regional AWS-compatible gateway over Kubernetes-native services. Endpoint switching, API parity and unchanged client workflows remain planned and require operation-level conformance evidence.",
+    "architectureProblem": "Retain familiar cloud workflows while making residency, licence constraints and operational boundaries explicit; compatibility must be demonstrated rather than inferred from the component stack.",
     "decisionsAndControls": [
-      "Zero copyleft dependencies permitted—enforced automatically in CI on every pull request.",
-      "9 mandatory CI verification gates on every change, regression-testing 6 prior releases.",
-      "Written Architecture Decision Records (ADRs) before code touches the repository."
+      "Record architecture choices and licence admission policy in ADRs.",
+      "Require versioned operation-level comparisons before claiming AWS compatibility.",
+      "Distinguish real infrastructure handlers from emulated or unsupported operations."
     ],
-    "security": "Permissive-only MIT dependency boundary audited in CI with isolated tenant namespaces and strict non-prod credential scoping.",
-    "resilience": "Deterministic automated regression suite across 6 prior releases ensures local emulation behavior does not drift across upgrades.",
-    "performanceAndCost": "Eliminates cloud sandbox egress and per-developer cloud environment sprawl while keeping a one-profile switch back to AWS.",
-    "evidence": "Public MIT repository at github.com/amazen33/twinfra with documented ADRs and 9 automated CI gates.",
-    "accessibleDiagramSummary": "Diagram shows unmodified AWS CLI and SDK traffic switching via one profile directly to Twinfra Core on a sovereign MIT-licensed node with zero copyleft dependencies.",
+    "security": "Identity, least privilege, isolated non-production credentials and dependency admission are design requirements; service-level authorization and isolation still require validation.",
+    "resilience": "Single-node development does not establish regional resilience. Partner regions, replication and failover are target capabilities with measured RTO/RPO and reconciliation still required.",
+    "performanceAndCost": "Local infrastructure may reduce dependence on public-cloud development environments; no measured cost, throughput or latency improvement is claimed here.",
+    "evidence": "The repository and ADRs describe the implementation and roadmap. This portfolio reports a development environment, not an AWS conformance result or independently measured production outcome.",
+    "accessibleDiagramSummary": "Target topology for a planned AWS-compatible gateway, identity controls and infrastructure handlers; the diagram is not evidence of API parity or regional recovery.",
     "stack": [
       "Python",
       "AWS SDK / CLI Compatibility",

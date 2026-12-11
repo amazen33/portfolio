@@ -7,6 +7,15 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-11
+
+### Changed
+
+- Align the professional headline across the portfolio and CV while retaining Independent Enterprise Consultant, Cairo and Remote advisory with the current client unnamed.
+- Clarify Twinfra's reported development scope versus planned AWS CLI/SDK/CloudFormation compatibility, regional recovery and evidence required for acceptance; remove unsupported parity, cost and CI-count claims across its views and note.
+- Add evidence-linked architecture leadership highlights and explain employer records versus CV-described client assignments without changing dates or concealing documentary differences.
+- Add a concise PSAF adoption guide, illustrative service deliverables and engagement models, and distinct advisory/technical-leadership contact paths.
+
 ## [2.4.2] - 2026-12-11
 
 ### Changed
