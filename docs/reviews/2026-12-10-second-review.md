@@ -19,7 +19,7 @@ Search-index refresh and Search Console recrawling are external to the deploymen
 
 ## Dependency advisories: resolved in 2.4.2
 
-Versions 2.4.0–2.4.1 reported four moderate entries in the Astro / SVGO / css-select / css-what build-tool chain, representing three upstream css-what advisories. Version 2.4.2 scopes an exact css-what 8.1.0 override to both SVGO dependency edges. Local reproduction confirmed the former delimiter-escaping and deep parse/serialize failures, then verified the patched behavior and ordinary ESM/CommonJS SVG styling. The framework and selector engine remain unchanged. Dependency auditing now gates PR and release builds. This closes the reported parser advisories; it is not a claim that arbitrary untrusted SVG is safe to process. Reassess the override when SVGO adopts a patched dependency range.
+Versions 2.4.0–2.4.1 reported four moderate entries in the Astro / SVGO / css-select / css-what build-tool chain, representing three upstream css-what advisories. Version 2.4.2 pins css-what to 8.1.0 through a single-package override, covering both existing SVGO dependency edges and supporting npm 10/11 clean installs. Local reproduction confirmed the former delimiter-escaping and deep parse/serialize failures, then verified the patched behavior and ordinary ESM/CommonJS SVG styling. The framework and selector engine remain unchanged. Dependency auditing now gates PR and release builds. This closes the reported parser advisories; it is not a claim that arbitrary untrusted SVG is safe to process. Reassess the override when SVGO adopts a patched dependency range or another parser consumer is added.
 
 ## Verification commands
 
