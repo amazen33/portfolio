@@ -7,9 +7,11 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
-### Changed
+## [2.4.1] - 2026-12-11
 
-- Set the next release base to 2.4.1 after the second-review updates in 2.4.0.
+### Fixed
+
+- Keep the public contact email and Prepare email link usable without JavaScript on the production domain by excluding the contact card from Cloudflare email obfuscation. Add a generated-HTML regression check for the exclusion markers.
 
 ## [2.4.0] - 2026-12-10
 

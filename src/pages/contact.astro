@@ -15,12 +15,14 @@ import { profile } from '../data/profile';
       <p><a href="/services">Compare advisory and sprint offerings</a></p>
     </section>
     <div class="grid-3">
+      <Fragment set:html="<!--email_off-->" />
       <div class="card">
         <p class="eyebrow">Email</p>
         <p><a class="btn primary" href={`mailto:${profile.email}?subject=Architecture%20engagement`}>Prepare email</a></p>
         <p class="small">This opens your email application. Nothing is submitted to this website; you review and send the message from your mail client.</p>
         <p class="small muted">The address itself, if your mail app doesn't open: <code>{profile.email}</code></p>
       </div>
+      <Fragment set:html="<!--/email_off-->" />
       <div class="card">
         <p class="eyebrow">LinkedIn</p>
         <p><a href={profile.linkedin} rel="me noopener">linkedin.com/in/amazen33</a></p>
