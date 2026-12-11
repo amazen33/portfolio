@@ -7,9 +7,12 @@ See [RELEASING.md](RELEASING.md) for the release streams.
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-11
+
 ### Changed
 
-- Set the next release base to 2.4.2 after the production contact-link fix in 2.4.1.
+- Pin both SVGO parser dependency paths to css-what 8.1.0, resolving the selector-injection and parser/serializer recursion advisories without changing Astro or css-select.
+- Add security regression and ESM/CommonJS SVG compatibility tests, and make dependency auditing a required PR and release build check.
 
 ## [2.4.1] - 2026-12-11
 
